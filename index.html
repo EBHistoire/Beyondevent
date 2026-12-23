@@ -382,13 +382,24 @@ h1{font-size:clamp(26px,7.4vw,46px) !important;line-height:1.15 !important;max-w
 
 /* images : pas de copie ni de téléchargement direct (dissuasion, pas une protection absolue) */
 img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
+
+/* ancien système de carrousel restauré, toutes les images à la même taille */
+.car{display:flex !important;overflow-x:auto !important;scroll-snap-type:x mandatory;cursor:default}
+.car > *{flex:0 0 min(80vw,340px) !important;width:min(80vw,340px) !important;height:auto;scroll-snap-align:start;box-sizing:border-box}
+.car .arr,.car .dots,.car .dot,.car .nav{display:revert !important}
+.car img{width:100%;height:240px;object-fit:contain;background:#0A0A14;display:block}
+/* fenêtre de production : fond noir pour que les logos blancs se voient */
+#mvc img{background:#0A0A14;padding:14px;border-radius:8px;object-fit:contain;max-height:70vh;width:100%}
+/* carrousels : taille réduite, même cadre pour toutes les images */
+.car > *{flex:0 0 min(70vw,280px) !important;width:min(70vw,280px) !important}
+.car img{height:200px !important;object-fit:contain !important}
 </style>
 <script>document.documentElement.classList.add("js");try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.theme="light"}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K904N7PB95"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-K904N7PB95");</script>
 </head>
 <body>
-<div id="intro" aria-hidden="true"><img src="beyond-event-logo-horizontal.png" alt=""></div>
+<div id="intro" aria-hidden="true"><img src="beyond-event-logo-horizontal.png" alt="" onerror="this.remove();document.getElementById('introtxt').style.display='block'"><span id="introtxt" style="display:none;color:#FFFFFF;font:600 22px Poppins,sans-serif;letter-spacing:.2em">BEYOND EVENT</span></div>
 
 
 <header>
@@ -535,7 +546,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
     <div class="team rv">
       <figure class="member"><div class="photo"><img src="equipe-eric.png" alt="Eric Bulembi" onerror="this.parentElement.classList.add('empty');this.remove()"><span>Photo à ajouter</span></div><figcaption><b>Eric Bulembi</b><small>Fondateur et gérant</small></figcaption></figure>
       <figure class="member"><div class="photo"><img src="photo-camera-paysage.webp" alt="Caméraman Beyond Event" onerror="this.parentElement.classList.add('empty');this.remove()"><span>Photo à ajouter</span></div><figcaption><b>Nom à compléter</b><small>Caméraman</small></figcaption></figure>
-      <figure class="member"><div class="photo"><img src="marketing-2027.webp" alt="Membre de l'équipe" onerror="this.parentElement.classList.add('empty');this.remove()"><span>Photo à ajouter</span></div><figcaption><b>Nom à compléter</b><small>Fonction à compléter</small></figcaption></figure>
+      <figure class="member"><div class="photo"><img src="IMG_8262.jpeg" alt="Gérant de Beyond Event" onerror="this.parentElement.classList.add('empty');this.remove()"><span>Photo à ajouter</span></div><figcaption><b>Nom à compléter</b><small>Gérant</small></figcaption></figure>
     </div>
   </div>
 </section>
@@ -631,7 +642,7 @@ const IMGS = {
     {f: "Black and Gold Modern Completion Certificate_20261117_102712_0000.png", t: "Certificat de formation · Congo Horizon Architecture"},
     {f: "IMG_20261117_130110_623.jpg", t: "Affiches et billets · Picasso Beach"},
     {f: "Picsart_25-03-01_19-07-13-927.png", t: "Logo · DL Community"},
-    {f: "Red and Black Modern Stock Market Training Instagram Post_20261117_102553_0000.png", t: "Fiche de formation · DL Community"},
+    {f: "Red and Black Modern Stock Market Training Instagram Post_20261117_102553_0000.png", t: "Affiche de formation · DL Community"},
     {f: "Votre texte de paragraphe_20261117_125121_0000.png", t: "Certificats de formation · CREDO"},
     {f: "1_20261117_102315_0000.png", t: "Cartes d’accès · DL Community"}
   ]
@@ -872,8 +883,12 @@ document.getElementById("pdfback").onclick = () => { pv.hidden = true; pf.src = 
     const txt = h.textContent; h.setAttribute("aria-label", txt); h.textContent = "";
     [...txt].forEach((c, i) => { const sp = document.createElement("span"); sp.className = "ch"; sp.setAttribute("aria-hidden","true"); sp.style.setProperty("--d", (0.9 + i * 0.045) + "s"); sp.textContent = c === " " ? "\u00a0" : c; h.append(sp); });
   }
-  if (intro) setTimeout(() => intro.classList.add("off"), 1800);
-  if (intro) setTimeout(() => intro.remove(), 2600);
+  if (intro) {
+    const t0 = performance.now();
+    const hide = () => { const left = Math.max(0, 3000 - (performance.now() - t0)); setTimeout(() => { intro.classList.add("off"); setTimeout(() => intro.remove(), 700); }, left); };
+    if (document.readyState === "complete") hide(); else window.addEventListener("load", hide, { once: true });
+    setTimeout(hide, 6000);
+  }
 })();
 
 
@@ -964,6 +979,10 @@ document.getElementById("pdfback").onclick = () => { pv.hidden = true; pf.src = 
   document.addEventListener("contextmenu", block);
   document.addEventListener("dragstart", block);
 })();
+
+
+// préchargement : l'image commence à se charger au survol ou au toucher du bouton Voir
+document.addEventListener("pointerover", e => { const b = e.target.closest && e.target.closest(".pvoir"); if (b && b.dataset.src) new Image().src = b.dataset.src; });
 
 // logo (texte de secours si le fichier est absent)
 const lg = $("#lg");

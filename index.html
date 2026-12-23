@@ -21,11 +21,7 @@
 <meta property="og:url" content="https://ebhistoire.github.io/Beyondevent/">
 <meta name="theme-color" content="#0A0A14">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230A0A14%27/%3E%3Cpath d=%27M32 32c-6-9-16-9-16 0s10 9 16 0s10-9 16 0s-10 9-16 0z%27 fill=%27none%27 stroke=%27%236A2CFF%27 stroke-width=%275%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
-<meta name="description" content="Beyond Event, agence de marketing à Kinshasa : marketing, community management et production pour les marques, restaurants, entreprises et organisateurs d’événements.">
-<meta property="og:title" content="Beyond Event – Agence de marketing">
-<meta property="og:description" content="Votre marque mérite d’être vue.">
 <meta property="og:image" content="https://ebhistoire.github.io/Beyondevent/file_00000000eff881faa2d063eb0ef5ca77.png">
-<link rel="icon" href="file_00000000eff881faa2d063eb0ef5ca77.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
@@ -180,7 +176,6 @@ header .burger span{background:#E8E6FF !important}
 .evslide[hidden]{display:none}
 .lead{color:var(--lead);font-size:17px;max-width:720px;margin-top:14px}
 .evbox{display:grid;gap:22px;max-width:520px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:22px}
-
 .evgroup{display:flex;flex-wrap:wrap;gap:24px;max-width:none;background:none;border:0;padding:0}
 .evgroup .evcar{width:300px;max-width:100%;aspect-ratio:1/1;min-height:0;padding:22px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:none}
 .evgroup .evslide{min-height:0}
@@ -230,7 +225,6 @@ h2,h3,h4{color:#1A1F4A}
 /* Transition en dégradé entre l'accueil crème et le fond blanc */
 .hero{position:relative;background:linear-gradient(180deg,#F3ECDD 0%,#F3ECDD 62%,#FFFFFF 100%) !important;padding-bottom:110px !important}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:0;display:none}
-
 
 /* ===== Chiffres : ligne -> rectangle -> carrés, puis compteur ===== */
 .cnts{position:relative;display:grid !important;grid-template-columns:repeat(3,1fr) !important;gap:0 !important;overflow:visible !important;border:0 !important;padding:0 !important}
@@ -323,13 +317,14 @@ section.sec,.sec:nth-of-type(even){background:#FFFFFF !important}
 .st7row::before{display:none !important}
 
 #intro{position:fixed;inset:0;z-index:999;background:#0A0A14;display:flex;align-items:center;justify-content:center;transition:opacity .6s .9s,visibility .6s 1.5s}
-#intro img{width:min(70vw,520px);height:auto;clip-path:inset(0 100% 0 0);animation:trace 1.2s ease forwards .15s}
+#intro img{width:min(70vw,460px);height:auto;opacity:0;animation:fadeLogo .9s ease forwards .2s}
+@keyframes fadeLogo{to{opacity:1}}
 #intro.off{opacity:0;visibility:hidden}
 @keyframes trace{to{clip-path:inset(0 0 0 0)}}
 /* titre : lettres écrites une à une */
 h1 .ch{display:inline-block;opacity:0;transform:translateY(.12em);animation:wr .05s forwards;animation-delay:var(--d)}
 @keyframes wr{to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){#intro{display:none}h1 .ch{opacity:1;transform:none;animation:none}#intro img{clip-path:none;animation:none}}
+@media (prefers-reduced-motion:reduce){#intro{display:none}h1 .ch{opacity:1;transform:none;animation:none}#intro img{opacity:1;animation:none}}
 
 /* barre du haut : masquée pendant le défilement, réapparaît à l'arrêt */
 header{transition:transform .35s ease}
@@ -393,32 +388,68 @@ img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 /* carrousels : taille réduite, même cadre pour toutes les images */
 .car > *{flex:0 0 min(70vw,280px) !important;width:min(70vw,280px) !important}
 .car img{height:200px !important;object-fit:contain !important}
-/* espaces entre sections plus serrés */
+/* ===== Espaces resserrés pour un rendu plus net ===== */
 section.sec{padding:56px 0 !important}
-@media (max-width:640px){section.sec{padding:44px 0 !important}}
-
-/* ===== Écran d'intro : écriture, logo en fondu, disparition diffuse ===== */
-#intro{position:fixed;inset:0;z-index:999;background:#0A0A14;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .7s ease,filter .7s ease,visibility .7s;filter:blur(0)}
-#intro.off{opacity:0;filter:blur(14px);visibility:hidden}
-#intro .itxt{color:#FFFFFF;font:600 clamp(18px,5vw,28px) Poppins,sans-serif;letter-spacing:.22em;min-height:1.4em;white-space:nowrap}
-#intro .icur{font-style:normal;color:#A796FF;animation:blink .6s steps(2,start) infinite;margin-left:2px}
-@keyframes blink{to{visibility:hidden}}
-#intro .ilogo{width:min(62vw,380px);height:auto;opacity:0;transition:opacity .45s ease}
-#intro.logo .ilogo{opacity:1}
-#intro.logo .itxt{opacity:0;transition:opacity .25s}
-#intro.logo .icur{display:none}
-
-/* sécurité : l'intro disparaît seule après ~4 secondes, même si le script est bloqué */
-#intro{animation:introgone .8s ease 3.6s forwards}
-@keyframes introgone{to{opacity:0;visibility:hidden;pointer-events:none}}
-#intro{pointer-events:auto}
+.hero{padding-bottom:56px !important}
+.lvl{margin-top:28px !important}
+.lvl>div:first-child{margin-bottom:14px !important}
+.lvl h3{font-size:22px}
+.cnts{margin-top:32px !important}
+.st7row{margin-top:32px !important}
+h2{margin-bottom:10px !important}
+.sub{margin-top:0}
+.grid{margin-top:20px !important}
+.team{margin-top:18px !important}
+.evcard-one{padding:20px !important;gap:18px !important}
+.chips{margin-top:14px !important}
+footer{padding:28px 0 80px !important}
+@media (max-width:640px){
+  section.sec{padding:40px 0 !important}
+  .hero{padding-top:104px !important;padding-bottom:40px !important}
+  .lvl{margin-top:22px !important}
+  .team{gap:14px !important}
+}
 </style>
 <script>document.documentElement.classList.add("js");try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.theme="light"}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K904N7PB95"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-K904N7PB95");</script>
 </head>
 <body>
-<div id="intro" aria-hidden="true"><div class="itxt"><span id="ityp"></span><i class="icur">|</i></div><img class="ilogo" src="file_00000000eff881faa2d063eb0ef5ca77.png" alt="" onerror="this.remove();document.getElementById('ityp').textContent='BEYOND EVENT'"></div>
+<div id="intro" aria-hidden="true"><img src="file_00000000eff881faa2d063eb0ef5ca77.png" alt="Beyond Event" onerror="this.remove();document.getElementById('introtxt').style.display='block'"><span id="introtxt" style="display:none;color:#FFFFFF;font:600 22px Poppins,sans-serif;letter-spacing:.2em">BEYOND EVENT</span></div>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Beyond Event, accueil"><img id="lg" src="file_00000000eff881faa2d063eb0ef5ca77.png" alt="Beyond Event" draggable="false"></a>
+    <div class="rt"><button class="tgl" id="tg" type="button"></button><button class="burger" id="bg" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button></div>
+  </div>
+  <nav class="panel" id="pn" aria-label="Menu principal">
+    <a href="#marketing">Marketing</a>
+    <a href="#community">Community management</a>
+    <a href="#production">Production</a>
+    <a href="#clients">Ils nous font confiance</a>
+    <a href="#offres">Offres</a>
+    <a href="#apropos">À propos</a>
+    <a href="#" data-diag>Diagnostic</a>
+    <a href="#" data-part>Devenir partenaire</a>
+    <a href="#" data-pdf="portfolio-beyond-event.pdf">Portfolio Beyond Event</a>
+    <a href="#" data-pdf="portfolio-bilili-studio.pdf">Portfolio Bilili Studio</a>
+    <a href="#partenaires">Nos partenaires</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <p class="kick">AGENCE DE <strong>MARKETING</strong> · KINSHASA</p>
+    <h1>Votre ambition ne mérite pas d’être limitée.</h1>
+    <p class="lead">Au-delà d’un simple post, d’une simple vidéo, d’un simple événement : chaque marque a quelque chose à montrer au monde. Beyond Event, c’est ce qui fait passer du caché au visible.</p>
+    <p class="lead2">On aide les marques, les restaurants, les entreprises et les organisateurs d’événements à se faire connaître, à construire une communauté et à vendre plus.</p>
+    <div class="cta">
+      <button class="btn bp" data-diag>Diagnostic</button>
+      <a class="btn bo" href="#services">Nos services ↓</a>
+    </div>
+    <div class="st7row" id="st7row"><div class="st7"><b data-v="10" data-s="+">10+</b><span>Vidéos réalisées</span></div><div class="st7"><b data-v="10" data-s="+">10+</b><span>Affiches réalisées</span></div><div class="st7"><b data-v="3" data-s="">3</b><span>Marques accompagnées</span></div><div class="st7"><b data-v="2" data-s="">2</b><span>Logos créés</span></div><div class="st7"><b data-v="4" data-s="">4</b><span>Événements accompagnés</span></div><div class="st7"><b data-v="3" data-s="">3</b><span>Agences accompagnées</span></div><div class="st7"><b data-v="1" data-s="">1</b><span>Entreprise accompagnée</span></div></div>
   </div>
 </section>
 
@@ -463,7 +494,7 @@ section.sec{padding:56px 0 !important}
     <p class="lab rv">ILS NOUS FONT CONFIANCE</p>
     <h2 class="rv">Ils nous ont déjà confié leurs projets.</h2>
     <div class="evcard-one rv">
-<div class="evcar" id="car-all"><div class="evslides"><div class="evslide"><h4>DL Community</h4><p class="exdate">2025</p><p>Cartes d'accès, fiche et logo, marketing et création de contenu pour leur grand événement de formation.</p></div><div class="evslide" hidden><h4>Congo Horizon Architecture</h4><p class="exdate">2026</p><p>Certificat de leur formation, campagne publicitaire et marketing digital de la formation.</p></div><div class="evslide" hidden><h4>CREDO</h4><p class="exdate">2026</p><p>Confection des certificats de leur formation (Centre de ressources pour l'éducation et le développement optimisé).</p></div><div class="evslide" hidden><h4>Picasso Beach</h4><p class="exdate">2024</p><p>Ce que nous avons assuré : communication et création de contenu sur l'événement.</p></div><div class="evslide" hidden><h4>Coach Roger</h4><p class="exdate">2026</p><p>Thème : Et si ton téléphone devenait ta première source de revenus ? Ce que nous avons assuré : création de contenu sur l'événement.</p></div></div><div class="evnav"><button class="chev" data-car="car-all" data-d="-1" type="button" aria-label="Précédent"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button><div class="dots" data-dots="car-all"><button class="dot on" type="button" data-i="0" aria-label="Aller à 1"></button><button class="dot" type="button" data-i="1" aria-label="Aller à 2"></button><button class="dot" type="button" data-i="2" aria-label="Aller à 3"></button><button class="dot" type="button" data-i="3" aria-label="Aller à 4"></button><button class="dot" type="button" data-i="4" aria-label="Aller à 5"></button></div><button class="chev" data-car="car-all" data-d="1" type="button" aria-label="Suivant"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button></div></div>
+<div class="evcar" id="car-all"><div class="evslides"><div class="evslide"><h4>DL Community</h4><p class="exdate">Exemple : février 2026</p><p>Cartes d'accès, fiche et logo, marketing et création de contenu pour leur grand événement de formation.</p></div><div class="evslide" hidden><h4>Congo Horizon Architecture</h4><p class="exdate">Avril 2026</p><p>Certificat de leur formation, campagne publicitaire et marketing digital de la formation.</p></div><div class="evslide" hidden><h4>CREDO</h4><p class="exdate">Exemple : juin 2026</p><p>Confection des certificats de leur formation (Centre de ressources pour l'éducation et le développement optimisé).</p></div><div class="evslide" hidden><h4>Picasso Beach</h4><p class="exdate">Exemple : juillet 2026</p><p>Ce que nous avons assuré : communication et création de contenu sur l'événement.</p></div><div class="evslide" hidden><h4>Coach Roger</h4><p class="exdate">Exemple : octobre 2026</p><p>Thème : Et si ton téléphone devenait ta première source de revenus ? Ce que nous avons assuré : création de contenu sur l'événement.</p></div></div><div class="evnav"><button class="chev" data-car="car-all" data-d="-1" type="button" aria-label="Précédent"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button><div class="dots" data-dots="car-all"><button class="dot on" type="button" data-i="0" aria-label="Aller à 1"></button><button class="dot" type="button" data-i="1" aria-label="Aller à 2"></button><button class="dot" type="button" data-i="2" aria-label="Aller à 3"></button><button class="dot" type="button" data-i="3" aria-label="Aller à 4"></button><button class="dot" type="button" data-i="4" aria-label="Aller à 5"></button></div><button class="chev" data-car="car-all" data-d="1" type="button" aria-label="Suivant"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button></div></div>
     </div>
   </div>
 </section>
@@ -528,7 +559,7 @@ section.sec{padding:56px 0 !important}
     <p class="lab rv">NOTRE ÉQUIPE</p>
     <h2 class="rv">Les personnes derrière Beyond Event.</h2>
     <div class="team rv">
-      <figure class="member"><div class="photo"><img src="IMG_8262.jpeg" alt="Bulembi Mafuku Eric" onerror="this.parentElement.classList.add('empty');this.remove()"><span>Photo à ajouter</span></div><figcaption><b>Bulembi Mafuku Eric</b><small>Fondateur et gérant</small></figcaption></figure>
+      <figure class="member"><div class="photo"><img src="IMG_8262.jpeg" alt="BULEMBI MAFUKU ERIC" onerror="this.parentElement.classList.add('empty');this.remove()"><span>Photo à ajouter</span></div><figcaption><b>BULEMBI MAFUKU ERIC</b><small>Fondateur et gérant</small></figcaption></figure>
       <figure class="member"><div class="photo"><img src="photo-camera-paysage.webp" alt="WADI N’LANDI CHARMANT" onerror="this.parentElement.classList.add('empty');this.remove()"><span>Photo à ajouter</span></div><figcaption><b>WADI N’LANDI CHARMANT</b><small>Photographe</small></figcaption></figure>
     </div>
   </div>
@@ -625,7 +656,7 @@ const IMGS = {
     {f: "Black and Gold Modern Completion Certificate_20261117_102712_0000.png", t: "Certificat de formation · Congo Horizon Architecture"},
     {f: "IMG_20261117_130110_623.jpg", t: "Affiches et billets · Picasso Beach"},
     {f: "Picsart_25-03-01_19-07-13-927.png", t: "Logo · DL Community"},
-    {f: "Red and Black Modern Stock Market Training Instagram Post_20261117_102553_0000.png", t: "Affiche de formation"},
+    {f: "Red and Black Modern Stock Market Training Instagram Post_20261117_102553_0000.png", t: "Affiche de formation · DL Community"},
     {f: "Votre texte de paragraphe_20261117_125121_0000.png", t: "Certificats de formation · CREDO"},
     {f: "1_20261117_102315_0000.png", t: "Cartes d’accès · DL Community"}
   ]
@@ -697,8 +728,6 @@ const digitsOnly = v => v.replace(/\D/g, "");
 wNum.addEventListener("input", () => { wNum.value = digitsOnly(wNum.value).slice(0, lenOf()); });
 ind.addEventListener("change", () => { wNum.value = digitsOnly(wNum.value).slice(0, lenOf()); });
 
-
-
 // ===== DEVENIR PARTENAIRE : fenêtre en étapes =====
 const PART = {
   "Partenariat": {
@@ -766,7 +795,6 @@ $("#pf").addEventListener("submit", async e => {
   btn.disabled = false;
 });
 
-
 // partenaires
 const pg = document.getElementById("pgrid");
 PARTENAIRES.forEach(p => {
@@ -783,8 +811,6 @@ PARTENAIRES.forEach(p => {
   if (mlink) mlink.onclick = e => { e.preventDefault(); const f = card.querySelector(".pfull"); const open = f.hidden; f.hidden = !open; mlink.textContent = open ? "voir moins" : "… voir plus"; };
   pg.append(card);
 });
-
-
 
 // petit carrousel des événements (Picasso Beach, Coach Roger)
 (function () {
@@ -810,7 +836,6 @@ document.addEventListener("click", e => {
 });
 document.getElementById("pdfback").onclick = () => { pv.hidden = true; pf.src = ""; document.body.style.overflow = ""; };
 
-
 // chiffres : ligne, rectangle, carrés, puis compteur jusqu'à la valeur réelle
 (function () {
   const box = document.getElementById("cnts"); if (!box) return;
@@ -827,7 +852,6 @@ document.getElementById("pdfback").onclick = () => { pv.hidden = true; pf.src = 
   io.observe(box);
 })();
 
-
 // carrousels : flèches et points
 (function () {
   document.querySelectorAll(".evcar").forEach(car => {
@@ -839,12 +863,11 @@ document.getElementById("pdfback").onclick = () => { pv.hidden = true; pf.src = 
   });
 })();
 
-
 // rangée de chiffres : compteur jusqu'à la valeur réelle
 (function () {
   const row = document.getElementById("st7row"); if (!row) return;
   const bs = row.querySelectorAll("b[data-v]");
-  const start = () => { const io = new IntersectionObserver(es => es.forEach(e => {
+  const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     row.classList.add("go"); io.disconnect();
     setTimeout(() => row.classList.add("done"), 1100);
@@ -853,12 +876,25 @@ document.getElementById("pdfback").onclick = () => { pv.hidden = true; pf.src = 
       const step = t => { const k = Math.max(0, Math.min(1, (t - t0) / dur)); b.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))) + suf; if (k < 1) requestAnimationFrame(step); };
       b.textContent = "0" + suf; requestAnimationFrame(step);
     });
-  }), { threshold: 0.4 }); io.observe(row); };
-  if (document.getElementById("intro")) window.addEventListener("intro-done", start, { once: true }); else start();
+  }), { threshold: 0.4 });
+  io.observe(row);
 })();
 
-
-
+// écran d'intro et écriture du titre
+(function () {
+  const intro = document.getElementById("intro");
+  const h = document.querySelector("h1");
+  if (h && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const txt = h.textContent; h.setAttribute("aria-label", txt); h.textContent = "";
+    [...txt].forEach((c, i) => { const sp = document.createElement("span"); sp.className = "ch"; sp.setAttribute("aria-hidden","true"); sp.style.setProperty("--d", (0.9 + i * 0.045) + "s"); sp.textContent = c === " " ? "\u00a0" : c; h.append(sp); });
+  }
+  if (intro) {
+    const t0 = performance.now();
+    const hide = () => { const left = Math.max(0, 3000 - (performance.now() - t0)); setTimeout(() => { intro.classList.add("off"); setTimeout(() => intro.remove(), 700); }, left); };
+    if (document.readyState === "complete") hide(); else window.addEventListener("load", hide, { once: true });
+    setTimeout(hide, 6000);
+  }
+})();
 
 // barre du haut : cachée pendant le défilement, réapparaît à l'arrêt
 (function () {
@@ -871,7 +907,6 @@ document.getElementById("pdfback").onclick = () => { pv.hidden = true; pf.src = 
     last = window.scrollY;
   }, { passive: true });
 })();
-
 
 // carrousels : glisser au doigt ou à la souris
 (function () {
@@ -890,7 +925,6 @@ document.getElementById("pdfback").onclick = () => { pv.hidden = true; pf.src = 
   });
 })();
 
-
 // production : contenu chargé seulement au clic
 (function () {
   document.querySelectorAll(".pvoir").forEach(b => b.addEventListener("click", () => {
@@ -901,7 +935,6 @@ document.getElementById("pdfback").onclick = () => { pv.hidden = true; pf.src = 
     body.hidden = false; b.textContent = "Fermer";
   }));
 })();
-
 
 // production : titre et bouton Voir ; l'image ou la vidéo s'ouvre dans une fenêtre centrée
 (function () {
@@ -925,7 +958,6 @@ document.getElementById("pdfback").onclick = () => { pv.hidden = true; pf.src = 
   }, 0);
 })();
 
-
 // images : chargement seulement quand elles approchent de l'écran (économise la connexion)
 (function () {
   const mark = root => (root.querySelectorAll ? root.querySelectorAll("img") : []).forEach(i => { i.loading = "lazy"; i.decoding = "async"; });
@@ -940,7 +972,6 @@ document.getElementById("pdfback").onclick = () => { pv.hidden = true; pf.src = 
   });
 })();
 
-
 // bloquer le clic droit, le glisser-déposer et l'appui long sur les images et vidéos
 (function () {
   const block = e => { if (e.target && (e.target.tagName === "IMG" || e.target.tagName === "VIDEO")) e.preventDefault(); };
@@ -948,29 +979,8 @@ document.getElementById("pdfback").onclick = () => { pv.hidden = true; pf.src = 
   document.addEventListener("dragstart", block);
 })();
 
-
 // préchargement : l'image commence à se charger au survol ou au toucher du bouton Voir
 document.addEventListener("pointerover", e => { const b = e.target.closest && e.target.closest(".pvoir"); if (b && b.dataset.src) new Image().src = b.dataset.src; });
-
-
-// écran d'intro : texte tapé, logo en fondu, puis disparition ; les compteurs démarrent ensuite
-(function () {
-  const intro = document.getElementById("intro"); if (!intro) return;
-  const typ = document.getElementById("ityp"), word = "BEYOND EVENT";
-  const t0 = performance.now();
-  let i = 0;
-  const type = () => { if (i <= word.length) { typ.textContent = word.slice(0, i++); setTimeout(type, 90); } else setTimeout(toLogo, 350); };
-  const toLogo = () => intro.classList.add("logo");
-  const finish = () => {
-    const left = Math.max(0, 3200 - (performance.now() - t0));
-    setTimeout(() => {
-      intro.classList.add("off");
-      setTimeout(() => { intro.remove(); window.dispatchEvent(new Event("intro-done")); }, 750);
-    }, left);
-  };
-  type();
-  setTimeout(finish, 3200);
-})();
 
 // logo (texte de secours si le fichier est absent)
 const lg = $("#lg");

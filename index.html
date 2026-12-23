@@ -11,7 +11,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>Beyond Event – Agence de marketing à Kinshasa</title>
+<title>Beyond Event · Agence de marketing à Kinshasa</title>
+<meta name="description" content="Beyond Event accompagne les marques, les restaurants, les entreprises et les organisateurs d’événements à Kinshasa : stratégie marketing, community management, production vidéo et visuelle.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ebhistoire.github.io/Beyondevent/">
+<meta property="og:title" content="Beyond Event · Agence de marketing à Kinshasa">
+<meta property="og:description" content="Beyond Event accompagne les marques, les restaurants, les entreprises et les organisateurs d’événements à Kinshasa : stratégie marketing, community management, production vidéo et visuelle.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ebhistoire.github.io/Beyondevent/">
+<meta name="theme-color" content="#0A0A14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230A0A14%27/%3E%3Cpath d=%27M32 32c-6-9-16-9-16 0s10 9 16 0s10-9 16 0s-10 9-16 0z%27 fill=%27none%27 stroke=%27%236A2CFF%27 stroke-width=%275%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
 <meta name="description" content="Beyond Event, agence de marketing à Kinshasa : marketing, community management et production pour les marques, restaurants, entreprises et organisateurs d’événements.">
 <meta property="og:title" content="Beyond Event – Agence de marketing">
 <meta property="og:description" content="Votre marque mérite d’être vue.">
@@ -188,12 +197,199 @@ header .burger span{background:#E8E6FF !important}
 .pfolios{margin-top:12px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .pchoix{display:flex;flex-wrap:wrap;gap:8px}
 .pchoix[hidden]{display:none}
+
+/* ===== Version professionnelle : plus sobre, plus structurée ===== */
+:root{--pro-line:#E3DED2;--pro-ink:#1A1F4A;--pro-accent:#6A2CFF}
+body{font-family:Poppins,system-ui,sans-serif;color:var(--pro-ink);line-height:1.7;letter-spacing:.01em}
+.wrap{max-width:1120px}
+section.sec{padding:88px 0}
+.lab{font-size:11px;letter-spacing:.2em;font-weight:600;color:var(--pro-accent);margin-bottom:12px}
+h1,h2,h3,h4{letter-spacing:-.01em;font-weight:600}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.25;margin-bottom:14px}
+p{max-width:68ch}
+.card,.evcar{box-shadow:none !important;border:1px solid var(--pro-line) !important;border-radius:8px !important;background:#FFFFFF !important}
+.btn{border-radius:6px !important;box-shadow:none !important;font-weight:500;padding:12px 20px}
+.bp{background:var(--pro-accent) !important;color:#FFFFFF !important}
+.bo{background:#FFFFFF !important;color:var(--pro-ink) !important;border:1px solid var(--pro-line) !important}
+.evbtn,.arr{box-shadow:none !important;border:1px solid var(--pro-line) !important;border-radius:6px !important;background:#FFFFFF !important;color:var(--pro-ink) !important}
+.evlabel{color:var(--pro-accent) !important;letter-spacing:.14em}
+.evslide h4{font-size:17px}
+.rdv{border-radius:6px !important;box-shadow:none !important}
+header{border-bottom:1px solid rgba(255,255,255,.08)}
+
+/* ===== Version unique : fond blanc, bleu marine ===== */
+:root,[data-theme=light],[data-theme=dark]{--bg:#FFFFFF;--bg2:#FFFFFF;--tx:#1A1F4A;--mu:#5C6080;--lead:#1A1F4A;--li:#1A1F4A;--line:#E3E6EF;--bd:#D5D9E6;--hov:#F3F4F8;--hdr:#0A0A14;--cn:#FFFFFF;color-scheme:light}
+html,body{background:#FFFFFF !important;color:#1A1F4A}
+section.sec:nth-of-type(even){background:#F7F8FB}
+.card,.evcar{background:#FFFFFF !important}
+.lab{color:#6A2CFF}
+h2,h3,h4{color:#1A1F4A}
+.tgl{display:none !important}
+.bo{color:#1A1F4A !important}
+.evbtn,.arr,.opt{background:#FFFFFF !important;color:#1A1F4A !important}
+/* Transition en dégradé entre l'accueil crème et le fond blanc */
+.hero{position:relative;background:linear-gradient(180deg,#F3ECDD 0%,#F3ECDD 62%,#FFFFFF 100%) !important;padding-bottom:110px !important}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:0;display:none}
+
+
+/* ===== Chiffres : ligne -> rectangle -> carrés, puis compteur ===== */
+.cnts{position:relative;display:grid !important;grid-template-columns:repeat(3,1fr) !important;gap:0 !important;overflow:visible !important;border:0 !important;padding:0 !important}
+.cnts::before{content:"";position:absolute;left:50%;top:0;width:2px;height:0;background:var(--li);transform:translateX(-50%);transition:height .7s cubic-bezier(.6,0,.2,1)}
+.cnts.go::before{height:100%}
+.cnts::after{content:"";position:absolute;inset:0;border:2px solid var(--li);opacity:0;transform:scaleY(.02);transform-origin:top;transition:opacity .3s,transform .7s cubic-bezier(.6,0,.2,1) .7s;pointer-events:none}
+.cnts.go::after{opacity:1;transform:scaleY(1)}
+.cn{position:relative;min-width:0 !important;padding:18px 6px !important;text-align:center;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}
+.cn:nth-child(2){transition-delay:.1s}.cn:nth-child(3){transition-delay:.2s}
+.cnts.go .cn{opacity:1;transform:none;transition-delay:1.1s}
+.cnts.go .cn:nth-child(2){transition-delay:1.25s}.cnts.go .cn:nth-child(3){transition-delay:1.4s}
+.cn + .cn{border-left:1px solid var(--line)}
+.cn b{font-size:clamp(20px,6.5vw,30px) !important;display:block;font-variant-numeric:tabular-nums}
+.cn span{font-size:12px !important;line-height:1.3 !important;display:block;color:var(--mu)}
+
+/* ===== Pas de trait entre les sections ; chiffres alignés sur une même ligne ===== */
+.sec{border-top:0 !important}
+.cnts{align-items:start !important}
+.cn{display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.cn b{line-height:1.1 !important;min-height:1.1em}
+.cn span{min-height:2.6em;display:flex;align-items:flex-start;justify-content:center;text-align:center}
+
+/* ===== Sept chiffres sur une seule ligne ; dégradé continu jusqu'au blanc ===== */
+.cnts{grid-template-columns:repeat(7,minmax(0,1fr)) !important;align-items:start !important}
+.cn{padding:12px 2px !important;min-width:0 !important}
+.cn b{font-size:clamp(14px,4.2vw,26px) !important;white-space:nowrap}
+.cn span{font-size:clamp(8.5px,2.4vw,12px) !important;line-height:1.25 !important;min-height:3.2em !important;padding:0 2px}
+.hero{background:linear-gradient(180deg,#F3ECDD 0%,#F5F0E4 40%,#FBF8F2 75%,#FFFFFF 100%) !important;padding-bottom:70px !important}
+section.sec,.sec:nth-of-type(even){background:#FFFFFF !important}
+
+/* ===== Compteur : contours en violet doux, sans noir ===== */
+.cnts::before{background:#6A2CFF !important}
+.cnts::after{border-color:#B9A6F5 !important;border-radius:10px}
+.cn + .cn{border-left:1px solid #E3DCF7 !important}
+/* chaque écrit reste dans son propre bloc */
+.cn{overflow:hidden;box-sizing:border-box;width:100%}
+.cn b,.cn span{max-width:100%;overflow-wrap:anywhere;hyphens:auto}
+.cn span{min-height:3.6em;font-size:clamp(8px,2.2vw,11px) !important}
+.exdate{color:#6A2CFF !important;font-size:13px !important;font-weight:600;margin-bottom:6px}
+
+.evcard-one{background:#FFFFFF;border:1px solid var(--line);border-radius:14px;padding:26px;max-width:560px;display:grid;gap:26px}
+.evcard-one .evcar{border:0 !important;padding:0 !important;background:transparent !important;box-shadow:none !important;min-height:0 !important;aspect-ratio:auto !important;width:auto !important;max-width:none !important}
+.evcard-one .evslide{min-height:0}
+.evnav{display:flex;align-items:center;justify-content:space-between;margin-top:16px;gap:12px}
+.chev{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#FFFFFF;color:#1A1F4A;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.chev:hover{border-color:#6A2CFF;color:#6A2CFF}
+.dots{display:flex;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;border:0;background:#D5D9E6;padding:0;cursor:pointer}
+.dot.on{background:#6A2CFF}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px}
+.member{margin:0}
+.photo{position:relative;background:#F3F4F8;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.photo img{display:block;width:100%;height:auto}
+.photo span{font-size:12px;color:var(--mu)}
+.member figcaption{margin-top:10px}
+.member small{display:block;color:var(--mu)}
+@media (max-width:640px){.team{grid-template-columns:1fr}}
+/* sept cases de même largeur */
+.cnts{display:grid !important;grid-template-columns:repeat(7,minmax(0,1fr)) !important;width:100%;box-sizing:border-box}
+.cn{flex:none !important;width:auto !important;min-width:0 !important;max-width:none !important}
+
+/* ===== Rangée de 7 chiffres : même largeur, une seule ligne ===== */
+.st7row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));width:100%;margin-top:48px;border:1px solid #E3E6EF;border-radius:12px;overflow:hidden;position:relative;background:#FFFFFF}
+.st7{min-width:0;padding:14px 3px;text-align:center;border-left:1px solid #E3E6EF;box-sizing:border-box;display:flex;flex-direction:column;align-items:center}
+.st7:first-child{border-left:0}
+.st7 b{display:block;font-size:clamp(14px,4vw,26px);font-weight:600;color:#1A1F4A;line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.st7 span{display:block;margin-top:6px;font-size:clamp(7.5px,2vw,11px);line-height:1.25;color:#5C6080;min-height:3.75em;overflow-wrap:anywhere;hyphens:auto;width:100%}
+/* ligne qui descend, puis cadre, puis apparition */
+.st7row::before{content:"";position:absolute;left:50%;top:0;width:2px;height:0;background:#6A2CFF;transform:translateX(-50%);transition:height .7s cubic-bezier(.6,0,.2,1)}
+.st7row.go::before{height:100%}
+.st7row .st7{opacity:0;transform:translateY(6px);transition:opacity .5s,transform .5s}
+.st7row.go .st7{opacity:1;transform:none}
+.st7row.go .st7:nth-child(1){transition-delay:1.1s}.st7row.go .st7:nth-child(2){transition-delay:1.18s}.st7row.go .st7:nth-child(3){transition-delay:1.26s}.st7row.go .st7:nth-child(4){transition-delay:1.34s}.st7row.go .st7:nth-child(5){transition-delay:1.42s}.st7row.go .st7:nth-child(6){transition-delay:1.5s}.st7row.go .st7:nth-child(7){transition-delay:1.58s}
+/* la ligne disparaît une fois les chiffres apparus */
+.st7row.done::before{opacity:0;transition:opacity .6s}
+/* menu : fond blanc uni */
+.panel{background:#FFFFFF !important;opacity:1 !important;border:1px solid #E3E6EF !important;box-shadow:0 12px 32px rgba(10,10,20,.18) !important}
+.panel a{color:#1A1F4A !important;background:#FFFFFF !important}
+.panel a:hover{background:#F3F4F8 !important}
+
+/* ===== Format fixe des photos d'équipe (format de la photo de Eric : 16/9) ===== */
+.photo{aspect-ratio:16/9 !important;height:auto !important}
+.photo img{position:absolute !important;inset:0;width:100% !important;height:100% !important;object-fit:cover !important}
+/* ===== Ordinateur : l'équipe à droite, dans sa propre colonne qui défile ===== */
+@media (min-width:900px){
+  #equipe .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
+  #equipe .team{grid-template-columns:1fr !important;max-height:70vh;overflow-y:auto;padding-right:8px;margin-top:0 !important;position:sticky;top:96px}
+}
+/* ===== Suppression de la ligne violette du compteur ===== */
+.st7row::before{display:none !important}
+
+#intro{position:fixed;inset:0;z-index:999;background:#0A0A14;display:flex;align-items:center;justify-content:center;transition:opacity .6s .9s,visibility .6s 1.5s}
+#intro img{width:min(70vw,520px);height:auto;clip-path:inset(0 100% 0 0);animation:trace 1.2s ease forwards .15s}
+#intro.off{opacity:0;visibility:hidden}
+@keyframes trace{to{clip-path:inset(0 0 0 0)}}
+/* titre : lettres écrites une à une */
+h1 .ch{display:inline-block;opacity:0;transform:translateY(.12em);animation:wr .05s forwards;animation-delay:var(--d)}
+@keyframes wr{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#intro{display:none}h1 .ch{opacity:1;transform:none;animation:none}#intro img{clip-path:none;animation:none}}
+
+/* barre du haut : masquée pendant le défilement, réapparaît à l'arrêt */
+header{transition:transform .35s ease}
+header.hide{transform:translateY(-100%)}
+/* photos : chaque image garde son format (carré ou paysage) */
+.photo{aspect-ratio:auto !important;height:auto !important;background:transparent !important;border:0 !important;overflow:visible !important;display:block !important}
+.photo img{position:static !important;display:block;width:100% !important;height:auto !important;object-fit:initial !important;border-radius:12px;border:1px solid var(--line)}
+.photo.empty{aspect-ratio:4/3 !important;display:flex !important;align-items:center;justify-content:center;background:#F3F4F8 !important;border:1px dashed #D5D9E6 !important;border-radius:12px}
+.photo span{display:none}
+.photo.empty span{display:block}
+.evslides{touch-action:pan-y;cursor:grab;user-select:none}
+.evslides:active{cursor:grabbing}
+
+/* production : titre et bouton Voir, contenu chargé au clic */
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px}
+.pcard{border:1px solid var(--line);border-radius:12px;padding:18px;background:#FFFFFF;display:flex;flex-direction:column;gap:12px}
+.pcard h4{font-size:16px;margin:0}
+.pbody img{display:block;width:100%;height:auto;border-radius:8px}
+@media (max-width:760px){.pgrid{grid-template-columns:1fr}}
+
+/* production : titre et bouton Voir ; contenu dans une fenêtre centrée */
+#c-works,#c-videos{display:grid !important;grid-template-columns:repeat(3,1fr);gap:18px;overflow:visible !important}
+.pcard{border:1px solid var(--line);border-radius:12px;padding:18px;background:#FFFFFF;display:flex;flex-direction:column;gap:14px;min-height:150px}
+.pcard h4{font-size:15px;margin:0;line-height:1.35}
+.pvoir{align-self:flex-start;background:#FFFFFF !important;color:#1A1F4A !important;border:1px solid var(--line) !important;border-radius:6px !important;padding:9px 18px;font:500 14px Poppins,sans-serif;cursor:pointer}
+.pvoir:hover{border-color:#6A2CFF !important;color:#6A2CFF !important}
+#mv{position:fixed;inset:0;z-index:300;background:rgba(10,10,20,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px}
+#mv[hidden]{display:none}
+.mv-box{background:#FFFFFF;border-radius:12px;padding:18px;max-width:min(920px,96vw);max-height:92vh;overflow:auto;position:relative;width:100%}
+.mv-x{position:absolute;top:10px;right:10px;background:#FFFFFF;border:1px solid var(--line);border-radius:6px;padding:6px 12px;font:500 13px Poppins,sans-serif;cursor:pointer;color:#1A1F4A;z-index:2}
+#mvc img{display:block;width:100%;height:auto;border-radius:8px}
+#mvc iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:8px}
+#mvt{margin:12px 0 0;color:#1A1F4A;font-weight:600}
+@media (max-width:760px){#c-works,#c-videos{grid-template-columns:1fr}}
+
+/* production : défilement horizontal (doigt ou souris), sans descendre la page */
+#c-works,#c-videos{display:flex !important;flex-wrap:nowrap !important;overflow-x:auto !important;gap:16px;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+#c-works .pcard,#c-videos .pcard{flex:0 0 260px;scroll-snap-align:start;min-height:0}
+@media (min-width:900px){#c-works .pcard,#c-videos .pcard{flex:0 0 300px}}
+/* titre principal : tient sur deux lignes sur téléphone */
+h1{font-size:clamp(26px,7.4vw,46px) !important;line-height:1.15 !important;max-width:18ch;overflow-wrap:break-word}
+@media (max-width:640px){h1{max-width:none;font-size:clamp(24px,7vw,30px) !important}}
+
+/* toutes les images défilent horizontalement (doigt ou souris), sans boutons */
+.car{display:flex !important;overflow-x:auto !important;scroll-snap-type:x mandatory;gap:14px;-webkit-overflow-scrolling:touch;scrollbar-width:none;cursor:grab;touch-action:pan-x}
+.car::-webkit-scrollbar{display:none}
+.car:active{cursor:grabbing}
+.car > *{flex:0 0 auto;scroll-snap-align:start}
+.car .arr,.car .dots,.car .dot,.car .nav{display:none !important}
+
+/* images : pas de copie ni de téléchargement direct (dissuasion, pas une protection absolue) */
+img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 </style>
 <script>document.documentElement.classList.add("js");try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.theme="light"}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K904N7PB95"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-K904N7PB95");</script>
 </head>
 <body>
+<div id="intro" aria-hidden="true"><img src="beyond-event-logo-horizontal.png" alt=""></div>
+
 
 <header>
   <div class="wrap bar">
@@ -220,22 +416,14 @@ header .burger span{background:#E8E6FF !important}
 <section class="hero">
   <div class="wrap">
     <p class="kick">AGENCE DE <strong>MARKETING</strong> · KINSHASA</p>
-    <h1>Votre marque mérite d’être vue.</h1>
+    <h1>Votre ambition ne mérite pas d’être limitée.</h1>
     <p class="lead">Au-delà d’un simple post, d’une simple vidéo, d’un simple événement : chaque marque a quelque chose à montrer au monde. Beyond Event, c’est ce qui fait passer du caché au visible.</p>
     <p class="lead2">On aide les marques, les restaurants, les entreprises et les organisateurs d’événements à se faire connaître, à construire une communauté et à vendre plus.</p>
     <div class="cta">
       <button class="btn bp" data-diag>Diagnostic</button>
       <a class="btn bo" href="#services">Nos services ↓</a>
     </div>
-    <div class="cnts">
-      <div class="cn"><b data-n="10" data-p="+">10+</b><span>Vidéos réalisées</span></div>
-      <div class="cn"><b data-n="10" data-p="+">10+</b><span>Affiches réalisées</span></div>
-      <div class="cn"><b data-n="3">3</b><span>Marques accompagnées</span></div>
-      <div class="cn"><b data-n="2">2</b><span>Logos créés</span></div>
-      <div class="cn"><b data-n="4">4</b><span>Événements accompagnés</span></div>
-      <div class="cn"><b data-n="3">3</b><span>Agences accompagnées</span></div>
-      <div class="cn"><b data-n="1">1</b><span>Entreprise accompagnée</span></div>
-    </div>
+    <div class="st7row" id="st7row"><div class="st7"><b data-v="10" data-s="+">10+</b><span>Vidéos réalisées</span></div><div class="st7"><b data-v="10" data-s="+">10+</b><span>Affiches réalisées</span></div><div class="st7"><b data-v="3" data-s="">3</b><span>Marques accompagnées</span></div><div class="st7"><b data-v="2" data-s="">2</b><span>Logos créés</span></div><div class="st7"><b data-v="4" data-s="">4</b><span>Événements accompagnés</span></div><div class="st7"><b data-v="3" data-s="">3</b><span>Agences accompagnées</span></div><div class="st7"><b data-v="1" data-s="">1</b><span>Entreprise accompagnée</span></div></div>
   </div>
 </section>
 
@@ -279,24 +467,8 @@ header .burger span{background:#E8E6FF !important}
   <div class="wrap">
     <p class="lab rv">ILS NOUS FONT CONFIANCE</p>
     <h2 class="rv">Ils nous ont déjà confié leurs projets.</h2>
-    <div class="evgroup rv">
-<div class="evcar" id="car-ag">
-<p class="evlabel">Agences et entreprises</p>
-<div class="evslides">
-<div class="evslide"><h4>DL Community</h4><p>Cartes d'accès, fiche et logo, marketing et création de contenu pour leur grand événement de formation.</p></div>
-<div class="evslide" hidden><h4>Congo Horizon Architecture</h4><p>Certificat de leur formation, campagne publicitaire et marketing digital de la formation.</p></div>
-<div class="evslide" hidden><h4>CREDO</h4><p>Confection des certificats de leur formation (Centre de ressources pour l'éducation et le développement optimisé).</p></div>
-</div>
-<div class="evnav"><button class="evbtn" data-car="car-ag" data-d="-1" type="button" aria-label="Previous">‹</button><button class="evbtn" data-car="car-ag" data-d="1" type="button">Next ›</button></div>
-</div>
-<div class="evcar" id="car-ev">
-<p class="evlabel">Événements</p>
-<div class="evslides">
-<div class="evslide"><h4>Picasso Beach</h4><p>Ce que nous avons assuré : communication et création de contenu sur l'événement.</p></div>
-<div class="evslide" hidden><h4>Coach Roger</h4><p><b>Thème :</b> Et si ton téléphone devenait ta première source de revenus ?<br>Ce que nous avons assuré : création de contenu sur l'événement.</p></div>
-</div>
-<div class="evnav"><button class="evbtn" data-car="car-ev" data-d="-1" type="button" aria-label="Previous">‹</button><button class="evbtn" data-car="car-ev" data-d="1" type="button">Next ›</button></div>
-</div>
+    <div class="evcard-one rv">
+<div class="evcar" id="car-all"><div class="evslides"><div class="evslide"><h4>DL Community</h4><p class="exdate">Exemple : février 2026</p><p>Cartes d'accès, fiche et logo, marketing et création de contenu pour leur grand événement de formation.</p></div><div class="evslide" hidden><h4>Congo Horizon Architecture</h4><p class="exdate">Avril 2026</p><p>Certificat de leur formation, campagne publicitaire et marketing digital de la formation.</p></div><div class="evslide" hidden><h4>CREDO</h4><p class="exdate">Exemple : juin 2026</p><p>Confection des certificats de leur formation (Centre de ressources pour l'éducation et le développement optimisé).</p></div><div class="evslide" hidden><h4>Picasso Beach</h4><p class="exdate">Exemple : juillet 2026</p><p>Ce que nous avons assuré : communication et création de contenu sur l'événement.</p></div><div class="evslide" hidden><h4>Coach Roger</h4><p class="exdate">Exemple : octobre 2026</p><p>Thème : Et si ton téléphone devenait ta première source de revenus ? Ce que nous avons assuré : création de contenu sur l'événement.</p></div></div><div class="evnav"><button class="chev" data-car="car-all" data-d="-1" type="button" aria-label="Précédent"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button><div class="dots" data-dots="car-all"><button class="dot on" type="button" data-i="0" aria-label="Aller à 1"></button><button class="dot" type="button" data-i="1" aria-label="Aller à 2"></button><button class="dot" type="button" data-i="2" aria-label="Aller à 3"></button><button class="dot" type="button" data-i="3" aria-label="Aller à 4"></button><button class="dot" type="button" data-i="4" aria-label="Aller à 5"></button></div><button class="chev" data-car="car-all" data-d="1" type="button" aria-label="Suivant"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button></div></div>
     </div>
   </div>
 </section>
@@ -356,12 +528,36 @@ header .burger span{background:#E8E6FF !important}
   </div>
 </section>
 
+<section class="sec" id="equipe">
+  <div class="wrap">
+    <p class="lab rv">NOTRE ÉQUIPE</p>
+    <h2 class="rv">Les personnes derrière Beyond Event.</h2>
+    <div class="team rv">
+      <figure class="member"><div class="photo"><img src="equipe-eric.png" alt="Eric Bulembi" onerror="this.parentElement.classList.add('empty');this.remove()"><span>Photo à ajouter</span></div><figcaption><b>Eric Bulembi</b><small>Fondateur et gérant</small></figcaption></figure>
+      <figure class="member"><div class="photo"><img src="photo-camera-paysage.webp" alt="Caméraman Beyond Event" onerror="this.parentElement.classList.add('empty');this.remove()"><span>Photo à ajouter</span></div><figcaption><b>Nom à compléter</b><small>Caméraman</small></figcaption></figure>
+      <figure class="member"><div class="photo"><img src="marketing-2027.webp" alt="Membre de l'équipe" onerror="this.parentElement.classList.add('empty');this.remove()"><span>Photo à ajouter</span></div><figcaption><b>Nom à compléter</b><small>Fonction à compléter</small></figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="partenaires">
   <div class="wrap">
     <p class="lab rv">NOS PARTENAIRES</p>
     <h2 class="rv">Les agences avec qui nous travaillons.</h2>
     <p class="sub rv">Pour chaque partenaire : ce que nous faisons ensemble, et les contenus ou produits concernés.</p>
     <div class="grid rv" id="pgrid"></div>
+  </div>
+</section>
+
+<section class="sec" id="avis">
+  <div class="wrap">
+    <p class="lab rv">VOTRE AVIS</p>
+    <h2 class="rv">Parlez-nous de votre expérience.</h2>
+    <p class="rv">Vous avez travaillé avec Beyond Event ? Laissez votre avis sur nos réseaux.</p>
+    <div class="soc-b rv" style="margin-top:18px">
+      <a class="btn bp" href="https://www.tiktok.com/@beyondevent.1" target="_blank" rel="noopener">Laisser un avis sur TikTok</a>
+      <a class="btn bo" href="https://www.instagram.com/beyondevent3" target="_blank" rel="noopener">Laisser un avis sur Instagram</a>
+    </div>
   </div>
 </section>
 
@@ -421,6 +617,7 @@ header .burger span{background:#E8E6FF !important}
   <iframe id="pdfframe" src="" title="Portfolio"></iframe>
 </div>
 
+<div id="mv" hidden><div class="mv-box"><button class="mv-x" id="mvx" type="button" aria-label="Fermer">Fermer</button><div id="mvc"></div><p id="mvt"></p></div></div>
 <div id="lb" hidden></div>
 
 <script>
@@ -619,6 +816,155 @@ document.addEventListener("click", e => {
 });
 document.getElementById("pdfback").onclick = () => { pv.hidden = true; pf.src = ""; document.body.style.overflow = ""; };
 
+
+// chiffres : ligne, rectangle, carrés, puis compteur jusqu'à la valeur réelle
+(function () {
+  const box = document.getElementById("cnts"); if (!box) return;
+  const nums = box.querySelectorAll("b[data-n]");
+  const count = el => {
+    const end = +el.dataset.n, pre = el.dataset.pre || "", suf = el.dataset.p || "";
+    const dur = 1100, t0 = performance.now() + 1300;
+    const step = t => { const k = Math.max(0, Math.min(1, (t - t0) / dur)); el.textContent = pre + Math.round(end * (1 - Math.pow(1 - k, 3))) + suf; if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { box.classList.add("go"); nums.forEach(count); io.disconnect(); }
+  }), { threshold: 0.4 });
+  io.observe(box);
+})();
+
+
+// carrousels : flèches et points
+(function () {
+  document.querySelectorAll(".evcar").forEach(car => {
+    const sl = car.querySelectorAll(".evslide"), dots = car.querySelectorAll(".dot");
+    let i = 0;
+    const show = k => { i = (k + sl.length) % sl.length; sl.forEach((x, j) => x.hidden = j !== i); dots.forEach((d, j) => d.classList.toggle("on", j === i)); };
+    car.querySelectorAll(".chev").forEach(b => b.onclick = () => show(i + (+b.dataset.d)));
+    dots.forEach(d => d.onclick = () => show(+d.dataset.i));
+  });
+})();
+
+
+// rangée de chiffres : compteur jusqu'à la valeur réelle
+(function () {
+  const row = document.getElementById("st7row"); if (!row) return;
+  const bs = row.querySelectorAll("b[data-v]");
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    row.classList.add("go"); io.disconnect();
+    setTimeout(() => row.classList.add("done"), 1100);
+    bs.forEach(b => {
+      const end = +b.dataset.v, suf = b.dataset.s || "", t0 = performance.now() + 1300, dur = 1100;
+      const step = t => { const k = Math.max(0, Math.min(1, (t - t0) / dur)); b.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))) + suf; if (k < 1) requestAnimationFrame(step); };
+      b.textContent = "0" + suf; requestAnimationFrame(step);
+    });
+  }), { threshold: 0.4 });
+  io.observe(row);
+})();
+
+
+// écran d'intro et écriture du titre
+(function () {
+  const intro = document.getElementById("intro");
+  const h = document.querySelector("h1");
+  if (h && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const txt = h.textContent; h.setAttribute("aria-label", txt); h.textContent = "";
+    [...txt].forEach((c, i) => { const sp = document.createElement("span"); sp.className = "ch"; sp.setAttribute("aria-hidden","true"); sp.style.setProperty("--d", (0.9 + i * 0.045) + "s"); sp.textContent = c === " " ? "\u00a0" : c; h.append(sp); });
+  }
+  if (intro) setTimeout(() => intro.classList.add("off"), 1800);
+  if (intro) setTimeout(() => intro.remove(), 2600);
+})();
+
+
+// barre du haut : cachée pendant le défilement, réapparaît à l'arrêt
+(function () {
+  const hd = document.querySelector("header"); if (!hd) return;
+  let last = window.scrollY, timer = null;
+  window.addEventListener("scroll", () => {
+    if (!hd.classList.contains("hide")) hd.classList.add("hide");
+    clearTimeout(timer);
+    timer = setTimeout(() => hd.classList.remove("hide"), 200);
+    last = window.scrollY;
+  }, { passive: true });
+})();
+
+
+// carrousels : glisser au doigt ou à la souris
+(function () {
+  document.querySelectorAll(".evcar").forEach(car => {
+    const box = car.querySelector(".evslides"); if (!box) return;
+    let x0 = null, moved = false;
+    const go = d => car.querySelector(".chev[data-d='" + d + "']").click();
+    box.addEventListener("pointerdown", e => { x0 = e.clientX; moved = false; });
+    box.addEventListener("pointermove", e => { if (x0 !== null && Math.abs(e.clientX - x0) > 40) moved = true; });
+    box.addEventListener("pointerup", e => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+    });
+    box.addEventListener("pointercancel", () => { x0 = null; });
+  });
+})();
+
+
+// production : contenu chargé seulement au clic
+(function () {
+  document.querySelectorAll(".pvoir").forEach(b => b.addEventListener("click", () => {
+    const body = b.parentElement.querySelector(".pbody");
+    if (!body.hidden) { body.hidden = true; body.innerHTML = ""; b.textContent = "Voir"; return; }
+    const f = b.dataset.src;
+    body.innerHTML = f ? '<img loading="lazy" src="' + f + '" alt="">' : '<p>Contenu à ajouter</p>';
+    body.hidden = false; b.textContent = "Fermer";
+  }));
+})();
+
+
+// production : titre et bouton Voir ; l'image ou la vidéo s'ouvre dans une fenêtre centrée
+(function () {
+  const mv = document.getElementById("mv"), mvc = document.getElementById("mvc"), mvt = document.getElementById("mvt");
+  const close = () => { mv.hidden = true; mvc.innerHTML = ""; document.body.style.overflow = ""; };
+  const open = (html, title) => { mvc.innerHTML = html; mvt.textContent = title; mv.hidden = false; document.body.style.overflow = "hidden"; };
+  document.getElementById("mvx").onclick = close;
+  mv.addEventListener("click", e => { if (e.target === mv) close(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+  const card = (title, onclick) => {
+    const d = document.createElement("article"); d.className = "pcard";
+    d.innerHTML = "<h4></h4><button class='pvoir' type='button'>Voir</button>";
+    d.querySelector("h4").textContent = title;
+    d.querySelector("button").onclick = onclick;
+    return d;
+  };
+  setTimeout(() => {
+    const w = document.getElementById("c-works"), v = document.getElementById("c-videos");
+    if (w) { w.replaceChildren(); IMGS.works.forEach(x => w.append(card(x.t, () => open('<img src="' + encodeURI(x.f) + '" alt="' + x.t + '">', x.t)))); }
+    if (v) { v.replaceChildren(); VIDEOS.forEach(x => v.append(card(x.t, () => open('<iframe src="https://www.youtube-nocookie.com/embed/' + x.id + '" allow="autoplay; encrypted-media" allowfullscreen></iframe>', x.t)))); }
+  }, 0);
+})();
+
+
+// images : chargement seulement quand elles approchent de l'écran (économise la connexion)
+(function () {
+  const mark = root => (root.querySelectorAll ? root.querySelectorAll("img") : []).forEach(i => { i.loading = "lazy"; i.decoding = "async"; });
+  mark(document);
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) { if (n.tagName === "IMG") { n.loading = "lazy"; n.decoding = "async"; } else mark(n); } }))).observe(document.body, { childList: true, subtree: true });
+  // glisser à la souris dans les défilements horizontaux
+  document.querySelectorAll(".car").forEach(box => {
+    let down = false, sx = 0, sl = 0;
+    box.addEventListener("mousedown", e => { down = true; sx = e.pageX; sl = box.scrollLeft; box.style.scrollSnapType = "none"; });
+    window.addEventListener("mouseup", () => { if (down) { down = false; box.style.scrollSnapType = "x mandatory"; } });
+    box.addEventListener("mousemove", e => { if (down) box.scrollLeft = sl - (e.pageX - sx); });
+  });
+})();
+
+
+// bloquer le clic droit, le glisser-déposer et l'appui long sur les images et vidéos
+(function () {
+  const block = e => { if (e.target && (e.target.tagName === "IMG" || e.target.tagName === "VIDEO")) e.preventDefault(); };
+  document.addEventListener("contextmenu", block);
+  document.addEventListener("dragstart", block);
+})();
+
 // logo (texte de secours si le fichier est absent)
 const lg = $("#lg");
 const lgFallback = () => lg.replaceWith(Object.assign(document.createElement("span"), {textContent: "BEYOND EVENT"}));
@@ -717,7 +1063,7 @@ $("#rf").addEventListener("submit", async e => {
 
 // compteurs et apparition au défilement
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-document.querySelectorAll(".cn b").forEach(b => {
+document.querySelectorAll(".cn-legacy b").forEach(b => {
   if (calm) return;
   const n = +b.dataset.n, p = b.dataset.p || "";
   b.textContent = "0" + p;

@@ -26,6 +26,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+.villeAutre{margin-top:8px}
+#ckpanel .dlg{max-width:440px}
+
 :root{--tgbg:#F3ECDD;--tgtx:#2B2A33;--bg:#F3ECDD;--bg2:#FAF6EC;--line:#D9D2C1;--tx:#2B2A33;--mu:#5C5A66;--vi:#2F6FB5;--li:#2F6FB5;--lead:#3A3A44;--bd:#B9B09A;--hov:#EAE1CC;--hdr:#0A0A14;--dlg:#FAF6EC;--ov:rgba(43,42,51,.45);--bpbg:#E8833A;--bptx:#1A1A22;--ph:#7A766C;--dot:#CFC6B0;--hero:linear-gradient(180deg,#F3ECDD 0%,#E9E0CB 100%);--cn:#FAF6EC;--capc:#1A1A22;--capg:rgba(250,246,236,.95);--sw:#E8833A;color-scheme:light;box-sizing:border-box}
 [data-theme=dark]{--tgbg:#0A0A14;--tgtx:#E8E6FF;--bg:#0A0A14;--bg2:#10101E;--line:#1F1F36;--tx:#E8E6FF;--mu:#9A96BC;--li:#A796FF;--lead:#C9C5F0;--bd:#3D2F7A;--hov:#1A0F3A;--hdr:rgba(10,10,20,.9);--dlg:#13132A;--ov:rgba(0,0,0,.72);--bpbg:#6B52FF;--bptx:#fff;--ph:#5A5680;--dot:#3A3660;--hero:radial-gradient(120% 90% at 50% 0%,#2A1766 0%,#140D33 45%,#0A0A14 100%);--cn:rgba(16,16,30,.92);--capc:#E8E6FF;--capg:rgba(0,0,0,.8);color-scheme:dark}
 *,*::before,*::after{box-sizing:inherit;margin:0;padding:0}
@@ -409,6 +412,10 @@ footer{padding:28px 0 80px !important}
   .lvl{margin-top:22px !important}
   .team{gap:14px !important}
 }
+
+/* sécurité : l'intro disparaît seule après ~4 secondes, même si le script est bloqué */
+#intro{animation:introgone .8s ease 2.2s forwards}
+@keyframes introgone{to{opacity:0;visibility:hidden;pointer-events:none}}
 </style>
 <script>document.documentElement.classList.add("js");try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.theme="light"}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K904N7PB95"></script>
@@ -532,15 +539,39 @@ footer{padding:28px 0 80px !important}
     <p class="lab rv">RESSOURCES GRATUITES</p>
     <h2 class="rv">Recevez notre check-list.</h2>
     <p class="sub rv">Laissez votre contact : on vous donne la check-list et on revient vers vous.</p>
-    <form class="form rv" id="rf">
-      <div id="ck"></div>
-      <input type="text" name="nom" placeholder="Prénom et nom" required autocomplete="name">
-      <div class="tel"><select id="ind" aria-label="Indicatif du pays"></select><input class="num" type="tel" name="wa" placeholder="Numéro WhatsApp" required autocomplete="tel" inputmode="numeric"></div>
-      <input type="email" name="mail" placeholder="Adresse e-mail" autocomplete="email">
-      <label class="chk"><input type="checkbox" required> J’accepte d’être contacté par Beyond Event par WhatsApp ou par e-mail.</label>
-      <button class="btn bp" type="submit">Télécharger la check-list</button>
-    </form>
+    <div class="rv" id="rcont" style="margin-top:20px">
+  <form class="form" id="rf" style="margin-top:0">
+    <input type="text" name="prenom" placeholder="Prénom" required autocomplete="given-name">
+    <input type="text" name="nom" placeholder="Nom" required autocomplete="family-name">
+    <div class="tel"><select id="ind" aria-label="Indicatif du pays"></select><input class="num" type="tel" name="wa" placeholder="Numéro WhatsApp" required autocomplete="tel" inputmode="numeric"></div>
+    <input type="email" name="mail" placeholder="Adresse e-mail" required autocomplete="email">
+    <select class="sel" name="pays" id="paysSel" required></select>
+    <select class="sel" name="ville" id="villeSel" required><option value="">Votre ville</option></select>
+    <input type="text" id="villeAutre" class="villeAutre" placeholder="Écrivez votre ville" hidden>
+    <select class="sel" name="activite" required>
+      <option value="">Votre activité</option>
+      <option>Restaurant ou bar</option><option>Boutique ou commerce</option><option>Entreprise</option><option>Organisateur d’événements</option><option>Créateur de contenu</option><option>Étudiant</option><option>Autre</option>
+    </select>
+    <fieldset class="chk" style="border:0;padding:0;display:grid;gap:6px"><legend style="font-size:13px;color:var(--mu);margin-bottom:4px">Votre besoin principal</legend>
+      <label><input type="checkbox" name="besoin" value="Faire connaître mon activité"> Faire connaître mon activité</label>
+      <label><input type="checkbox" name="besoin" value="Créer mes vidéos"> Créer mes vidéos</label>
+      <label><input type="checkbox" name="besoin" value="Créer mes visuels ou affiches"> Créer mes visuels ou affiches</label>
+      <label><input type="checkbox" name="besoin" value="Gérer mes réseaux sociaux"> Gérer mes réseaux sociaux</label>
+      <label><input type="checkbox" name="besoin" value="Organiser un événement"> Organiser un événement</label>
+      <label><input type="checkbox" name="besoin" value="Autre"> Autre</label>
+    </fieldset>
+    <label class="chk"><input type="checkbox" name="accord" required> J’accepte d’être contacté par Beyond Event par WhatsApp ou par e-mail, et que mes informations soient utilisées pour cela.</label>
+    <button class="btn bp" type="submit">Envoyer</button>
     <p id="rm"></p>
+  </form>
+  <div id="ckpanel" class="ov" role="dialog" aria-modal="true" aria-labelledby="ckt"><div class="dlg" style="position:relative">
+    <button class="x" id="ckx" type="button" aria-label="Fermer">×</button>
+    <h3 id="ckt">Merci ! Choisissez vos check-lists.</h3>
+    <p class="sub" style="margin-bottom:12px">Cochez celles que vous voulez, puis téléchargez.</p>
+    <div id="ckList" style="display:grid;gap:8px"></div>
+    <button class="btn bp" id="ckGo" type="button" style="margin-top:14px">Télécharger</button>
+  </div></div>
+</div>
   </div>
 </section>
 
@@ -890,7 +921,7 @@ document.getElementById("pdfback").onclick = () => { pv.hidden = true; pf.src = 
   }
   if (intro) {
     const t0 = performance.now();
-    const hide = () => { const left = Math.max(0, 3000 - (performance.now() - t0)); setTimeout(() => { intro.classList.add("off"); setTimeout(() => intro.remove(), 700); }, left); };
+    const hide = () => { const left = Math.max(0, 2200 - (performance.now() - t0)); setTimeout(() => { intro.classList.add("off"); setTimeout(() => intro.remove(), 700); }, left); };
     if (document.readyState === "complete") hide(); else window.addEventListener("load", hide, { once: true });
     setTimeout(hide, 6000);
   }
@@ -982,6 +1013,62 @@ document.getElementById("pdfback").onclick = () => { pv.hidden = true; pf.src = 
 // préchargement : l'image commence à se charger au survol ou au toucher du bouton Voir
 document.addEventListener("pointerover", e => { const b = e.target.closest && e.target.closest(".pvoir"); if (b && b.dataset.src) new Image().src = b.dataset.src; });
 
+
+// formulaire : envoi vers Google Forms sans quitter le site, puis choix des check-lists
+(function () {
+  const FORM = "https://docs.google.com/forms/d/e/1FAIpQLScAPwICK34-TWzZ7yUBHBLgf9s0xHA6Bei4epZzQ0xA4W3qiA/formResponse";
+  const E = {prenom: "entry.2063477435", nom: "entry.777060123", pays: "entry.1601890803", ville: "entry.1497279349", wa: "entry.2007185726", mail: "entry.1650352410", activite: "entry.1000877901", besoin: "entry.929926623", accord: "entry.2141954434"};
+  const f = document.getElementById("rf"), rm = document.getElementById("rm"), panel = document.getElementById("ckpanel"), list = document.getElementById("ckList");
+  CHECKLISTS.forEach((c, i) => {
+    const l = document.createElement("label"); l.style.cssText = "display:flex;gap:10px;align-items:center;font-size:14px";
+    l.innerHTML = '<input type="checkbox" value="' + i + '"> ' + c.t; list.append(l);
+  });
+  f.addEventListener("submit", async e => {
+    e.preventDefault();
+    const n = digitsOnly(f.wa.value);
+    if (n.length !== lenOf()) { rm.className = "msg-err"; rm.textContent = "Le numéro doit contenir " + lenOf() + " chiffres après l’indicatif " + ind.value + "."; return; }
+    rm.className = ""; rm.textContent = "Envoi en cours…";
+    const body = new URLSearchParams();
+    body.append(E.prenom, f.prenom.value); body.append(E.nom, f.nom.value); body.append(E.wa, ind.value + " " + f.wa.value); body.append(E.mail, f.mail.value);
+    body.append(E.pays, window.paysValue()); body.append(E.ville, window.villeValue()); body.append(E.activite, f.activite.value);
+    f.querySelectorAll('input[name="besoin"]:checked').forEach(c => body.append(E.besoin, c.value));
+    body.append(E.accord, "Oui");
+    try { await fetch(FORM, {method: "POST", mode: "no-cors", body}); } catch (err) {}
+    rm.textContent = "";
+    f.reset(); document.getElementById('ps_reset') && 0; panel.classList.add('open');
+  });
+  document.getElementById("ckGo").onclick = () => {
+    const pick = [...list.querySelectorAll("input:checked")].map(x => CHECKLISTS[+x.value]);
+    if (!pick.length) { alert("Cochez au moins une check-list."); return; }
+    pick.forEach((c, k) => setTimeout(() => { const a = document.createElement("a"); a.href = c.f; a.download = c.f; document.body.append(a); a.click(); a.remove(); }, k * 600));
+  };
+})();
+
+
+// fenêtre des check-lists : s'ouvre après l'envoi, se ferme avec ×
+(function () {
+  const m = document.getElementById("ckpanel");
+  const close = () => m.classList.remove("open");
+  document.getElementById("ckx").onclick = close;
+  m.addEventListener("click", e => { if (e.target === m) close(); });
+})();
+
+// pays et villes : listes déroulantes (villes selon le pays choisi)
+(function () {
+  const COUNTRIES = ["Afghanistan", "Afrique du Sud", "Albanie", "Algérie", "Allemagne", "Andorre", "Angola", "Antigua-et-Barbuda", "Arabie saoudite", "Argentine", "Arménie", "Australie", "Autriche", "Azerbaïdjan", "Bahamas", "Bahreïn", "Bangladesh", "Barbade", "Belgique", "Belize", "Bénin", "Bhoutan", "Biélorussie", "Birmanie", "Bolivie", "Bosnie-Herzégovine", "Botswana", "Brésil", "Brunei", "Bulgarie", "Burkina Faso", "Burundi", "Cambodge", "Cameroun", "Canada", "Cap-Vert", "Chili", "Chine", "Chypre", "Colombie", "Comores", "Congo-Brazzaville", "Congo-Kinshasa (RDC)", "Corée du Nord", "Corée du Sud", "Costa Rica", "Côte d’Ivoire", "Croatie", "Cuba", "Danemark", "Djibouti", "Dominique", "Égypte", "Émirats arabes unis", "Équateur", "Érythrée", "Espagne", "Estonie", "Eswatini", "États-Unis", "Éthiopie", "Fidji", "Finlande", "France", "Gabon", "Gambie", "Géorgie", "Ghana", "Grèce", "Grenade", "Guatemala", "Guinée", "Guinée équatoriale", "Guinée-Bissau", "Guyana", "Haïti", "Honduras", "Hongrie", "Inde", "Indonésie", "Irak", "Iran", "Irlande", "Islande", "Israël", "Italie", "Jamaïque", "Japon", "Jordanie", "Kazakhstan", "Kenya", "Kirghizistan", "Kiribati", "Koweït", "Laos", "Lesotho", "Lettonie", "Liban", "Liberia", "Libye", "Liechtenstein", "Lituanie", "Luxembourg", "Macédoine du Nord", "Madagascar", "Malaisie", "Malawi", "Maldives", "Mali", "Malte", "Maroc", "Maurice", "Mauritanie", "Mexique", "Micronésie", "Moldavie", "Monaco", "Mongolie", "Monténégro", "Mozambique", "Namibie", "Nauru", "Népal", "Nicaragua", "Niger", "Nigeria", "Norvège", "Nouvelle-Zélande", "Oman", "Ouganda", "Ouzbékistan", "Pakistan", "Palaos", "Panama", "Papouasie-Nouvelle-Guinée", "Paraguay", "Pays-Bas", "Pérou", "Philippines", "Pologne", "Portugal", "Qatar", "Roumanie", "Royaume-Uni", "Russie", "Rwanda", "Saint-Kitts-et-Nevis", "Saint-Vincent-et-les-Grenadines", "Sainte-Lucie", "Salomon", "Salvador", "Samoa", "Sao Tomé-et-Principe", "Sénégal", "Serbie", "Seychelles", "Sierra Leone", "Singapour", "Slovaquie", "Slovénie", "Somalie", "Soudan", "Soudan du Sud", "Sri Lanka", "Suède", "Suisse", "Suriname", "Syrie", "Tadjikistan", "Tanzanie", "Tchad", "Tchéquie", "Thaïlande", "Timor oriental", "Togo", "Tonga", "Trinité-et-Tobago", "Tunisie", "Turkménistan", "Turquie", "Tuvalu", "Ukraine", "Uruguay", "Vanuatu", "Vatican", "Venezuela", "Viêt Nam", "Yémen", "Zambie", "Zimbabwe", "Palestine", "Cook (îles)", "Niue"], CITIES = {"Congo-Kinshasa (RDC)": ["Kinshasa", "Lubumbashi", "Mbuji-Mayi", "Kisangani"], "Congo-Brazzaville": ["Brazzaville", "Pointe-Noire", "Dolisie"], "Burundi": ["Bujumbura", "Gitega", "Ngozi"], "Rwanda": ["Kigali", "Butare", "Gisenyi"], "Ouganda": ["Kampala", "Entebbe", "Gulu"], "Tanzanie": ["Dar es Salaam", "Dodoma", "Arusha"], "Kenya": ["Nairobi", "Mombasa", "Kisumu"], "Angola": ["Luanda", "Huambo", "Lobito"], "Zambie": ["Lusaka", "Kitwe", "Ndola"], "Zimbabwe": ["Harare", "Bulawayo", "Mutare"], "Afrique du Sud": ["Johannesburg", "Le Cap", "Durban"], "Mozambique": ["Maputo", "Beira", "Nampula"], "Madagascar": ["Antananarivo", "Toamasina", "Antsirabe"], "Éthiopie": ["Addis-Abeba", "Dire Dawa", "Mekele"], "Soudan": ["Khartoum", "Omdurman", "Port-Soudan"], "Soudan du Sud": ["Djouba", "Malakal", "Wau"], "Somalie": ["Mogadiscio", "Hargeisa", "Kismayo"], "Égypte": ["Le Caire", "Alexandrie", "Gizeh"], "Libye": ["Tripoli", "Benghazi", "Misrata"], "Tunisie": ["Tunis", "Sfax", "Sousse"], "Algérie": ["Alger", "Oran", "Constantine"], "Maroc": ["Casablanca", "Rabat", "Marrakech", "Tanger"], "Mauritanie": ["Nouakchott", "Nouadhibou"], "Sénégal": ["Dakar", "Thiès", "Saint-Louis"], "Gambie": ["Banjul", "Serekunda"], "Guinée": ["Conakry", "Nzérékoré", "Kankan"], "Sierra Leone": ["Freetown", "Bo", "Kenema"], "Liberia": ["Monrovia", "Gbarnga"], "Côte d’Ivoire": ["Abidjan", "Bouaké", "Yamoussoukro"], "Ghana": ["Accra", "Kumasi", "Tamale"], "Togo": ["Lomé", "Sokodé"], "Bénin": ["Cotonou", "Porto-Novo", "Parakou"], "Nigeria": ["Lagos", "Abuja", "Kano", "Port Harcourt"], "Niger": ["Niamey", "Zinder", "Maradi"], "Burkina Faso": ["Ouagadougou", "Bobo-Dioulasso"], "Mali": ["Bamako", "Sikasso", "Mopti"], "Tchad": ["N’Djamena", "Moundou", "Abéché"], "Cameroun": ["Douala", "Yaoundé", "Garoua"], "Gabon": ["Libreville", "Port-Gentil", "Franceville"], "Guinée équatoriale": ["Malabo", "Bata"], "Centrafrique": ["Bangui", "Bimbo"], "Guinée-Bissau": ["Bissau", "Bafatá"], "Cap-Vert": ["Praia", "Mindelo"], "Sao Tomé-et-Principe": ["Sao Tomé", "Santo António"], "Érythrée": ["Asmara", "Keren"], "Djibouti": ["Djibouti", "Ali Sabieh"], "Comores": ["Moroni", "Mutsamudu"], "Maurice": ["Port-Louis", "Beau Bassin", "Vacoas"], "Seychelles": ["Victoria", "Anse Boileau"], "Eswatini": ["Mbabane", "Manzini"], "Lesotho": ["Maseru", "Teyateyaneng"], "Botswana": ["Gaborone", "Francistown", "Maun"], "Namibie": ["Windhoek", "Walvis Bay", "Oshakati"], "Malawi": ["Lilongwe", "Blantyre", "Mzuzu"], "France": ["Paris", "Lyon", "Marseille", "Toulouse"], "Belgique": ["Bruxelles", "Anvers", "Gand", "Liège"], "Suisse": ["Zurich", "Genève", "Berne", "Bâle"], "Allemagne": ["Berlin", "Hambourg", "Munich", "Francfort"], "Royaume-Uni": ["Londres", "Manchester", "Birmingham", "Leeds"], "Italie": ["Rome", "Milan", "Naples", "Turin"], "Espagne": ["Madrid", "Barcelone", "Valence", "Séville"], "Portugal": ["Lisbonne", "Porto", "Braga"], "Pays-Bas": ["Amsterdam", "Rotterdam", "La Haye"], "Canada": ["Montréal", "Toronto", "Vancouver", "Ottawa"], "États-Unis": ["New York", "Los Angeles", "Houston", "Chicago"], "Mexique": ["Mexico", "Guadalajara", "Monterrey"], "Brésil": ["São Paulo", "Rio de Janeiro", "Brasília", "Salvador"], "Argentine": ["Buenos Aires", "Córdoba", "Rosario"], "Chine": ["Pékin", "Shanghai", "Canton", "Shenzhen"], "Inde": ["New Delhi", "Mumbai", "Bangalore", "Chennai"], "Japon": ["Tokyo", "Osaka", "Yokohama"], "Émirats arabes unis": ["Dubaï", "Abou Dabi", "Sharjah"], "Arabie saoudite": ["Riyad", "Djeddah", "La Mecque"], "Turquie": ["Istanbul", "Ankara", "Izmir"], "Liban": ["Beyrouth", "Tripoli"], "Russie": ["Moscou", "Saint-Pétersbourg", "Novossibirsk"], "Australie": ["Sydney", "Melbourne", "Brisbane"]};
+  const ps = document.getElementById("paysSel"), vs = document.getElementById("villeSel"), va = document.getElementById("villeAutre");
+  if (!ps || !vs) return;
+  ps.replaceChildren(new Option("Votre pays", ""));
+  COUNTRIES.forEach(c => ps.append(new Option(c, c)));
+  ps.value = "Congo-Kinshasa (RDC)";
+  const fillCities = () => { vs.replaceChildren(new Option("Votre ville", "")); (CITIES[ps.value] || []).forEach(c => vs.append(new Option(c, c))); vs.append(new Option("Autre ville…", "__autre")); va.hidden = true; va.value = ""; };
+  vs.addEventListener("change", () => { const autre = vs.value === "__autre"; va.hidden = !autre; if (autre) va.focus(); });
+  ps.addEventListener("change", fillCities);
+  fillCities(); vs.value = "Kinshasa";
+  window.villeValue = () => (vs.value === "__autre" ? va.value : vs.value);
+  window.paysValue = () => ps.value;
+})();
+
 // logo (texte de secours si le fichier est absent)
 const lg = $("#lg");
 const lgFallback = () => lg.replaceWith(Object.assign(document.createElement("span"), {textContent: "BEYOND EVENT"}));
@@ -1056,27 +1143,6 @@ carousel($("#c-community"), IMGS.community.map(f => photo(f)));
 carousel($("#c-videos"), VIDEOS.map(video));
 carousel($("#c-works"), IMGS.works.map(w => photo(w.f, w.t)));
 
-// check-list et formulaire
-let ckSel = 0;
-const ck = $("#ck");
-const sel = el("select", "sel"); sel.name = "checklist"; sel.required = true; CHECKLISTS.forEach((c, i) => sel.append(new Option(c.t, i))); sel.onchange = () => { ckSel = +sel.value; }; ck.replaceWith(sel); sel.id = "ck";
-$("#rf").addEventListener("submit", async e => {
-  e.preventDefault();
-  const f = e.target, c = CHECKLISTS[ckSel], rm = $("#rm"), btn = f.querySelector("button[type=submit]");
-  const n = digitsOnly(f.wa.value);
-  if (n.length !== lenOf()) { rm.className = "msg-err"; rm.textContent = "Le numéro doit contenir " + lenOf() + " chiffres après l’indicatif " + ind.value + "."; wNum.focus(); return; }
-  rm.className = "";
-  const data = {nom: f.nom.value, whatsapp: ind.value + " " + f.wa.value, email: f.mail.value, checklist: c.t, _subject: "Nouvelle demande de check-list – Beyond Event"};
-  const done = () => { const a = document.createElement("a"); a.href = c.f; a.download = c.f; document.body.append(a); a.click(); a.remove(); rm.textContent = "Merci ! Votre check-list se télécharge."; f.reset(); };
-  const txt = "Bonjour, je voudrais recevoir ma check-list : " + c.t + ".\nNom : " + f.nom.value + "\nWhatsApp : " + ind.value + " " + f.wa.value + "\nE-mail : " + f.mail.value; openWA(txt); done(); return;
-  btn.disabled = true; rm.textContent = "Envoi en cours…";
-  try {
-    const r = await fetch(FORM_ENDPOINT, {method: "POST", headers: {"Content-Type": "application/json", "Accept": "application/json"}, body: JSON.stringify(data)});
-    if (!r.ok) throw new Error("envoi");
-    done();
-  } catch (err) { rm.textContent = "L’envoi a échoué. Écrivez-nous sur WhatsApp, on vous répond vite."; }
-  btn.disabled = false;
-});
 
 // compteurs et apparition au défilement
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;

@@ -1,0 +1,16 @@
+{
+  "name": "Beyond Event",
+  "short_name": "Beyond Event",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0A0A14",
+  "icons": [
+    {
+      "src": "file_00000000eff881faa2d063eb0ef5ca77.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

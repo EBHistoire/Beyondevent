@@ -464,8 +464,42 @@ footer{padding:28px 0 80px !important}
 .likebtn{border:1px solid #D5D9E6;background:#FFFFFF;color:#1A1F4A;border-radius:999px;padding:10px 20px;font:500 14px Poppins,sans-serif;cursor:pointer}
 .likebtn[aria-pressed="true"]{background:#6A2CFF;border-color:#6A2CFF;color:#FFFFFF}
 .likecount{font-size:14px;color:#5C6080}
+
+/* ===== Outils gratuits : sélection et affichage ===== */
+.toolpick{display:flex;flex-wrap:nowrap;gap:12px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.toolpick::-webkit-scrollbar{height:4px}
+.toolpick::-webkit-scrollbar-thumb{background:#CFC7F5;border-radius:4px}
+.toolcat{flex:0 0 auto;align-self:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6A2CFF;font-weight:600;padding:0 6px;white-space:nowrap}
+.tbtn{flex:0 0 auto;scroll-snap-align:start;border:1px solid #D5D9E6;background:#FFFFFF;color:#1A1F4A;border-radius:8px;padding:10px 14px;text-align:left;cursor:pointer;font:inherit;width:220px;white-space:normal}
+.tbtn small{display:block;color:#5C6080;font-size:12px;margin-top:2px}
+.tbtn[aria-pressed="true"]{border-color:#6A2CFF;box-shadow:inset 0 0 0 1px #6A2CFF}
+.tbtn.soon{opacity:.6}
+.toolstage{display:flex;flex-wrap:nowrap;gap:16px;margin-top:22px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.toolstage::-webkit-scrollbar{height:4px}
+.toolstage::-webkit-scrollbar-thumb{background:#CFC7F5;border-radius:4px}
+.tcard{flex:0 0 min(340px,86vw);scroll-snap-align:start;border:1px solid #E3E6EF;border-radius:10px;padding:18px;background:#FFFFFF}
+.tcard h3{font-size:18px;margin-bottom:4px}
+.tcard>p{color:#5C6080;font-size:14px;margin-bottom:12px}
+.tcard label{display:block;font-size:13px;color:#5C6080;margin:8px 0 4px}
+.tcard input[type=text],.tcard input[type=number],.tcard select,.tcard textarea{width:100%;border:1px solid #D5D9E6;border-radius:8px;padding:9px 11px;font:inherit;background:#FFFFFF;color:#1A1F4A}
+.tcard input[type=file]{font:inherit;font-size:14px;margin:6px 0}
+.tcard .res{margin-top:12px;font-weight:500;color:#1A1F4A;word-break:break-word}
+.tcard .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.tcard .x{float:right;background:none;border:0;color:#6A2CFF;font-size:22px;cursor:pointer;line-height:1}
+.tcard canvas,.tcard img.prev{max-width:100%;height:auto;border-radius:8px;border:1px solid #E3E6EF;margin-top:10px}
+.tswatch{display:inline-block;width:46px;height:46px;border-radius:8px;border:1px solid #E3E6EF;margin:4px}
+.tsig{border:1px dashed #B9A6F5;border-radius:8px;width:100%;height:200px;touch-action:none;background:#FFFFFF;margin-top:8px}
+@media (min-width:900px){
+  .tcard{flex-basis:380px}
+}
+
+/* notification : apparaît après 15 secondes, disparaît après 2 secondes */
+#notif{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);z-index:88;max-width:min(92vw,460px);background:#1A1F4A;color:#FFFFFF;border-radius:10px;padding:14px 18px;font:500 14px/1.5 Poppins,sans-serif;box-shadow:0 12px 30px rgba(10,10,20,.25);opacity:0;pointer-events:none;transition:opacity .35s,transform .35s}
+#notif.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 </style>
 <script>document.documentElement.classList.add("js");try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.theme="light"}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K904N7PB95"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-K904N7PB95");</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Beyond Event", "description": "Agence de marketing à Kinshasa : marketing, community management, création de contenu vidéo et visuel, affiches, événements.", "url": "https://ebhistoire.github.io/Beyondevent/", "telephone": "+243980661302", "email": "beyondevent3@gmail.com", "founder": {"@type": "Person", "name": "Eric Bulembi"}, "address": {"@type": "PostalAddress", "addressLocality": "Kinshasa", "addressCountry": "CD"}, "areaServed": ["Kinshasa", "RDC"], "knowsAbout": ["marketing digital", "community management", "montage vidéo", "création d'affiches", "organisation d'événements", "création de logo"], "sameAs": ["https://www.tiktok.com/@beyondevent.1", "https://www.instagram.com/beyondevent3"]}</script>
@@ -489,6 +523,7 @@ footer{padding:28px 0 80px !important}
     <a href="#" data-part>Devenir partenaire</a>
     <a href="#" data-pdf="portfolio-beyond-event.pdf">Portfolio Beyond Event</a>
     <a href="#" data-pdf="portfolio-bilili-studio.pdf">Portfolio Bilili Studio</a>
+    <a href="#outils">Outils gratuits</a>
     <a href="#partenaires">Nos partenaires</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -593,7 +628,8 @@ footer{padding:28px 0 80px !important}
   </div>
     <p class="lab rv">RESSOURCES GRATUITES</p>
     <h2 class="rv">Recevez notre check-list.</h2>
-    <p class="sub rv">Laissez votre contact : on vous donne la check-list et on revient vers vous.</p>
+    <p class="sub rv">Une check-list, c’est une liste d’étapes à suivre dans l’ordre pour réussir une tâche : tourner une vidéo, préparer un événement, lancer une publicité. Elle vous évite d’oublier quelque chose et vous montre quoi faire, étape par étape.</p>
+    <p class="sub rv" style="margin-top:10px">Laissez votre contact et choisissez la vôtre.</p>
     <div class="rv" id="rcont" style="margin-top:20px">
   <form class="form" id="rf" style="margin-top:0">
     <input type="text" name="prenom" placeholder="Prénom" required autocomplete="given-name">
@@ -649,6 +685,20 @@ footer{padding:28px 0 80px !important}
     <h2 class="rv">Les agences avec qui nous travaillons.</h2>
     <p class="sub rv">Pour chaque partenaire : ce que nous faisons ensemble, et les contenus ou produits concernés.</p>
     <div class="grid rv" id="pgrid"></div>
+  </div>
+</section>
+
+<section class="sec" id="outils">
+  <div class="wrap">
+    <p class="lab rv">OUTILS GRATUITS</p>
+    <h2 class="rv">Choisissez les outils dont vous avez besoin.</h2>
+    <p class="sub rv">Cliquez sur un outil pour l’ouvrir. Sur téléphone, deux outils s’affichent en même temps ; sur ordinateur, autant que l’écran le permet. Tout se fait dans votre navigateur : vos fichiers ne sont pas envoyés.</p>
+    <div id="toolPick" class="rv toolpick" style="margin-top:22px"></div>
+    <div class="rv" style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <span id="toolCount" style="font-size:14px;color:var(--mu)"></span>
+      <button class="btn bo" id="toolClear" type="button" style="padding:8px 16px;font-size:14px">Tout fermer</button>
+    </div>
+    <div id="toolStage" class="toolstage rv"></div>
   </div>
 </section>
 
@@ -731,6 +781,7 @@ footer{padding:28px 0 80px !important}
     <button id="gYes" class="btn bp" type="button" style="padding:9px 16px;font-size:14px">Accepter</button>
   </div>
 </div>
+<div id="notif" role="status" aria-live="polite">Vous souhaitez devenir partenaire ou collaborateur ? Contactez l’agence.</div>
 <div id="lb" hidden></div>
 
 <script>
@@ -1130,9 +1181,9 @@ document.addEventListener("pointerover", e => { const b = e.target.closest && e.
 // demande d'adresse Gmail : accepter ou refuser, une seule fois
 (function () {
   const b = document.getElementById("gbanner"), inp = document.getElementById("gmailIn");
-  let done = false; try { done = localStorage.getItem("gmailChoice") !== null; } catch (e) {}
+  let done = false; try { done = localStorage.getItem("gmailChoice_v2") !== null; } catch (e) {}
   if (!done) setTimeout(() => { b.hidden = false; }, 4000);
-  const save = (val) => { try { localStorage.setItem("gmailChoice", val); } catch (e) {} b.hidden = true; };
+  const save = (val) => { try { localStorage.setItem("gmailChoice_v2", val); } catch (e) {} b.hidden = true; };
   document.getElementById("gNo").onclick = () => save("refus");
   document.getElementById("gYes").onclick = () => {
     const v = inp.value.trim();
@@ -1161,6 +1212,239 @@ document.addEventListener("pointerover", e => { const b = e.target.closest && e.
   const paint = () => { btn.setAttribute("aria-pressed", liked); txt.textContent = liked ? "Vous aimez · retirer" : "J’aime"; cnt.textContent = liked ? "Merci !" : ""; };
   btn.onclick = () => { liked = !liked; try { localStorage.setItem("likeSite", liked ? "1" : "0"); } catch (e) {} paint(); };
   paint();
+})();
+
+
+
+
+// ===== Outils gratuits : sélection, affichage, et calculs dans le navigateur =====
+(function () {
+  const $t = (s) => document.querySelector(s);
+  const mk = (tag, attrs, kids) => { const e = document.createElement(tag); Object.entries(attrs || {}).forEach(([k, v]) => { if (k === "text") e.textContent = v; else if (k === "html") e.innerHTML = v; else e.setAttribute(k, v); }); (kids || []).forEach(k => e.append(k)); return e; };
+  const card = (title, usage, body) => { const x = mk("button", {class: "x", type: "button", "aria-label": "Fermer", text: "×"}); const c = mk("div", {class: "tcard"}, [x, mk("h3", {text: title}), mk("p", {text: usage}), ...body]); x.onclick = () => closeTool(c); return c; };
+  const download = (canvas, name, type = "image/png", q) => canvas.toBlob(b => { const a = mk("a", {href: URL.createObjectURL(b), download: name}); document.body.append(a); a.click(); a.remove(); }, type, q);
+  const loadImg = (file, cb) => { const u = URL.createObjectURL(file), im = new Image(); im.onload = () => { cb(im); URL.revokeObjectURL(u); }; im.src = u; };
+  const fileIn = (label, accept, multiple) => { const i = mk("input", {type: "file", accept: accept || "image/*"}); if (multiple) i.multiple = true; return mk("div", {}, [mk("label", {text: label}), i]), i; };
+  const field = (label, el) => mk("div", {}, [mk("label", {text: label}), el]);
+  const input = (type, v) => { const i = mk("input", {type: type || "text"}); if (v !== undefined) i.value = v; return i; };
+  const sel = (opts) => { const s2 = mk("select", {}); opts.forEach(([v, t]) => s2.append(new Option(t, v))); return s2; };
+  const btn = (t, f) => { const b = mk("button", {class: "btn bp", type: "button", text: t}); b.style.padding = "10px 16px"; b.style.fontSize = "14px"; b.onclick = f; return b; };
+  const out = () => mk("div", {class: "res"});
+  const fileRow = (label) => { const i = mk("input", {type: "file", accept: "image/*"}); return {wrap: field(label, i), input: i}; };
+
+  const TOOLS = [];
+  const add = (cat, id, name, usage, build, ready = true) => TOOLS.push({cat, id, name, usage, build, ready});
+
+  // --- Images et design ---
+  add("Images et design", "size", "Vérifier la taille d’une image", "Savoir si une photo convient à Instagram, TikTok, YouTube ou une affiche.", () => {
+    const f = fileRow("Choisissez une image"), o = out();
+    f.input.onchange = e => { const file = e.target.files[0]; if (!file) return; loadImg(file, im => {
+      const P = [["Instagram carré", 1080, 1080], ["Instagram portrait", 1080, 1350], ["Story, Reels, TikTok", 1080, 1920], ["YouTube (miniature)", 1280, 720], ["Affiche A4 (300 dpi)", 2480, 3508], ["Couverture Facebook", 820, 312]];
+      const ok = P.filter(([, w, h]) => im.naturalWidth >= w * .9 && im.naturalHeight >= h * .9).map(p => p[0]);
+      o.textContent = im.naturalWidth + " × " + im.naturalHeight + " px. " + (ok.length ? "Convient à : " + ok.join(", ") + "." : "Trop petite pour les formats courants.");
+    }); };
+    return [f.wrap, o];
+  });
+
+  add("Images et design", "hash", "Générateur de hashtags", "Trouver des mots-clés locaux à copier sous une publication.", () => {
+    const i = input("text"); i.placeholder = "Ex. restaurant, mariage, formation"; const o = out();
+    const TAGS = {restaurant: ["#RestaurantKinshasa", "#KinshasaFood", "#Gastronomie"], mariage: ["#MariageKinshasa", "#MariageCongolais", "#Événement"], formation: ["#FormationKinshasa", "#EntrepreneurRDC", "#Apprendre"], événement: ["#EvénementKinshasa", "#SortirKin", "#Ambiance"], marketing: ["#MarketingKinshasa", "#AgenceMarketing", "#Communication"], vidéo: ["#VidéoKinshasa", "#Montage", "#CréationDeContenu"], affiche: ["#AfficheKinshasa", "#Design", "#Visuel"], entrepreneur: ["#EntrepreneurRDC", "#BusinessKinshasa", "#Startup"]};
+    const norm = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    i.oninput = () => { const q = norm(i.value); if (!q.trim()) { o.textContent = ""; return; } const f = Object.keys(TAGS).filter(k => q.includes(norm(k))); o.textContent = [...new Set([...f.flatMap(k => TAGS[k]), "#Kinshasa", "#RDC"])].join(" "); };
+    return [field("Votre sujet", i), o];
+  });
+
+  add("Images et design", "compress", "Compresser une image", "Réduire le poids d’une photo pour l’envoyer sur WhatsApp ou un e-mail.", () => {
+    const f = fileRow("Choisissez une photo"), q = sel([["0.8", "Bonne qualité"], ["0.6", "Plus léger"], ["0.4", "Très léger"]]), o = out();
+    const run = () => { const file = f.input.files[0]; if (!file) return; loadImg(file, im => { const c = mk("canvas"); const k = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight)); c.width = im.naturalWidth * k; c.height = im.naturalHeight * k; c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+      c.toBlob(b => { o.textContent = "De " + Math.round(file.size / 1024) + " ko à " + Math.round(b.size / 1024) + " ko."; const a = mk("a", {href: URL.createObjectURL(b), download: "compresse.jpg", class: "btn bo", text: "Télécharger"}); a.style.padding = "8px 14px"; a.style.fontSize = "14px"; o.append(" ", a); }, "image/jpeg", +q.value); }); };
+    f.input.onchange = run; q.onchange = run;
+    return [f.wrap, field("Qualité", q), o];
+  });
+
+  add("Images et design", "convert", "Convertir un format d’image", "Passer une image en JPG, PNG ou WebP.", () => {
+    const f = fileRow("Choisissez une image"), t = sel([["image/jpeg", "JPG"], ["image/png", "PNG"], ["image/webp", "WebP"]]), o = out();
+    const b = btn("Convertir et télécharger", () => { const file = f.input.files[0]; if (!file) { o.textContent = "Choisissez une image d’abord."; return; } loadImg(file, im => { const c = mk("canvas"); c.width = im.naturalWidth; c.height = im.naturalHeight; c.getContext("2d").drawImage(im, 0, 0); const ext = t.value.split("/")[1].replace("jpeg", "jpg"); download(c, "image." + ext, t.value, .92); o.textContent = "Fichier prêt."; }); });
+    return [f.wrap, field("Nouveau format", t), b, o];
+  });
+
+  add("Images et design", "crop", "Recadrer au format", "Recadrer une photo au format Instagram, TikTok ou une miniature.", () => {
+    const f = fileRow("Choisissez une photo"), r = sel([["1:1", "Carré 1:1 (Instagram)"], ["4:5", "Portrait 4:5 (Instagram)"], ["9:16", "Story 9:16 (TikTok, Reels)"], ["16:9", "Paysage 16:9 (YouTube)"]]), o = out();
+    const b = btn("Recadrer et télécharger", () => { const file = f.input.files[0]; if (!file) { o.textContent = "Choisissez une photo d’abord."; return; } const [w, h] = r.value.split(":").map(Number); loadImg(file, im => { const ratio = w / h; let sw = im.naturalWidth, sh = sw / ratio; if (sh > im.naturalHeight) { sh = im.naturalHeight; sw = sh * ratio; } const sx = (im.naturalWidth - sw) / 2, sy = (im.naturalHeight - sh) / 2; const c = mk("canvas"); c.width = 1080; c.height = Math.round(1080 / ratio); c.getContext("2d").drawImage(im, sx, sy, sw, sh, 0, 0, c.width, c.height); download(c, "recadre-" + r.value.replace(":", "x") + ".png"); o.textContent = "Image recadrée et téléchargée."; }); });
+    return [f.wrap, field("Format", r), b, o];
+  });
+
+  add("Images et design", "text", "Écrire un texte sur une image", "Ajouter un titre ou un logo sur une photo, puis la télécharger.", () => {
+    const f = fileRow("Choisissez une image"), t = input("text", "Votre texte"), col = input("color", "#ffffff"), sz = input("number", 64);
+    const c = mk("canvas"); c.style.display = "none"; let im = null;
+    const draw = () => { if (!im) return; c.width = im.naturalWidth; c.height = im.naturalHeight; const x = c.getContext("2d"); x.drawImage(im, 0, 0); x.fillStyle = col.value; x.font = "bold " + (+sz.value || 64) + "px Poppins, Arial, sans-serif"; x.shadowColor = "rgba(0,0,0,.6)"; x.shadowBlur = 12; x.textAlign = "center"; x.fillText(t.value, c.width / 2, c.height * .85); c.style.display = "block"; };
+    f.input.onchange = e => { const file = e.target.files[0]; if (file) loadImg(file, i2 => { im = i2; draw(); }); };
+    [t, col, sz].forEach(x => x.oninput = draw);
+    return [f.wrap, field("Texte", t), field("Couleur", col), field("Taille", sz), c, btn("Télécharger", () => download(c, "texte-sur-image.png"))];
+  });
+
+  add("Images et design", "photocopy", "Effet photocopie", "Transformer une photo en noir et blanc contrasté, façon photocopie.", () => effectTool((x, w, h) => { const d = x.getImageData(0, 0, w, h), p = d.data; for (let i = 0; i < p.length; i += 4) { const g = .3 * p[i] + .59 * p[i + 1] + .11 * p[i + 2], v = g < 150 ? 0 : 255; p[i] = p[i + 1] = p[i + 2] = v; } x.putImageData(d, 0, 0); }, "effet-photocopie.png"));
+
+  add("Images et design", "scan", "Effet scanner", "Rendre une photo de document nette, sur fond blanc.", () => effectTool((x, w, h) => { const d = x.getImageData(0, 0, w, h), p = d.data; for (let i = 0; i < p.length; i += 4) { const g = .3 * p[i] + .59 * p[i + 1] + .11 * p[i + 2]; const v = Math.min(255, Math.max(0, (g - 90) * 2.2 + 128)); p[i] = p[i + 1] = p[i + 2] = v; } x.putImageData(d, 0, 0); }, "scan.png"));
+
+  add("Images et design", "halftone", "Effet demi-teinte", "Transformer une photo en trame de points, style affiche rétro.", () => effectTool((x, w, h) => { const src = x.getImageData(0, 0, w, h).data; x.fillStyle = "#FFFFFF"; x.fillRect(0, 0, w, h); x.fillStyle = "#1A1F4A"; const step = Math.max(6, Math.round(w / 90)); for (let yy = 0; yy < h; yy += step) for (let xx = 0; xx < w; xx += step) { const i = (yy * w + xx) * 4; const g = (.3 * src[i] + .59 * src[i + 1] + .11 * src[i + 2]) / 255; const r = (1 - g) * step / 1.6; if (r > .5) { x.beginPath(); x.arc(xx + step / 2, yy + step / 2, r, 0, Math.PI * 2); x.fill(); } } }, "demi-teinte.png"));
+
+  add("Images et design", "palette", "Palette de couleurs d’une photo", "Extraire les couleurs dominantes pour choisir celles de votre marque.", () => {
+    const f = fileRow("Choisissez une image"), o = out();
+    f.input.onchange = e => { const file = e.target.files[0]; if (!file) return; loadImg(file, im => { const c = mk("canvas"); c.width = 40; c.height = 40; const x = c.getContext("2d"); x.drawImage(im, 0, 0, 40, 40); const p = x.getImageData(0, 0, 40, 40).data; const bins = {}; for (let i = 0; i < p.length; i += 4) { const k = [p[i], p[i + 1], p[i + 2]].map(v => Math.round(v / 32) * 32).join(","); bins[k] = (bins[k] || 0) + 1; } const top = Object.entries(bins).sort((a, b) => b[1] - a[1]).slice(0, 6); o.replaceChildren(); top.forEach(([k]) => { const [r, g, b] = k.split(",").map(Number); const hex = "#" + [r, g, b].map(v => Math.min(255, v).toString(16).padStart(2, "0")).join(""); o.append(mk("span", {class: "tswatch", title: hex}, []), mk("span", {text: hex + " "})); o.lastChild.style.marginRight = "10px"; }); }); };
+    return [f.wrap, o];
+  });
+
+  add("Images et design", "watermark", "Ajouter un filigrane (logo)", "Poser votre logo sur une photo, en bas à droite, pour protéger votre travail.", () => {
+    const f = fileRow("Choisissez la photo"), l = fileRow("Choisissez votre logo (PNG)"), op = input("number", 60), c = mk("canvas"); c.style.display = "none"; let im = null, lg = null;
+    const draw = () => { if (!im) return; c.width = im.naturalWidth; c.height = im.naturalHeight; const x = c.getContext("2d"); x.drawImage(im, 0, 0); if (lg) { const w = c.width * .22, h = lg.naturalHeight * (w / lg.naturalWidth); x.globalAlpha = (+op.value || 60) / 100; x.drawImage(lg, c.width - w - c.width * .03, c.height - h - c.height * .03, w, h); x.globalAlpha = 1; } c.style.display = "block"; };
+    f.input.onchange = e => { const file = e.target.files[0]; if (file) loadImg(file, i2 => { im = i2; draw(); }); };
+    l.input.onchange = e => { const file = e.target.files[0]; if (file) loadImg(file, i2 => { lg = i2; draw(); }); };
+    op.oninput = draw;
+    return [f.wrap, l.wrap, field("Opacité (%)", op), c, btn("Télécharger", () => download(c, "avec-filigrane.png"))];
+  });
+
+  add("Images et design", "collage", "Montage et collage", "Réunir jusqu’à 4 photos dans une grille, pour un post ou un carrousel.", () => {
+    const i = mk("input", {type: "file", accept: "image/*", multiple: true}), c = mk("canvas"); c.style.display = "none";
+    i.onchange = () => { const files = [...i.files].slice(0, 4); if (!files.length) return; const ims = []; let done = 0; files.forEach((f, k) => loadImg(f, im => { ims[k] = im; if (++done === files.length) draw(); })); const draw = () => { const S = 1080; c.width = S; c.height = S; const x = c.getContext("2d"); x.fillStyle = "#FFFFFF"; x.fillRect(0, 0, S, S); const cols = ims.length > 1 ? 2 : 1, rows = Math.ceil(ims.length / cols), cw = S / cols, ch = S / rows; ims.forEach((im, k) => { const cx = (k % cols) * cw, cy = Math.floor(k / cols) * ch; const r = Math.max(cw / im.naturalWidth, ch / im.naturalHeight); const w = im.naturalWidth * r, h = im.naturalHeight * r; x.drawImage(im, cx + (cw - w) / 2, cy + (ch - h) / 2, w, h); }); c.style.display = "block"; }; };
+    return [field("Choisissez jusqu’à 4 photos", i), c, btn("Télécharger", () => download(c, "collage.png"))];
+  });
+
+  add("Images et design", "dims", "Calculateur de dimensions d’image", "Convertir des pixels en centimètres pour l’impression.", () => {
+    const w = input("number", 1080), h = input("number", 1350), d = input("number", 300), o = out();
+    const calc = () => { const cm = v => (v / (+d.value || 300) * 2.54).toFixed(1); o.textContent = "Impression à " + d.value + " dpi : " + cm(+w.value) + " × " + cm(+h.value) + " cm."; };
+    [w, h, d].forEach(x => x.oninput = calc); calc();
+    return [field("Largeur (px)", w), field("Hauteur (px)", h), field("Résolution (dpi)", d), o];
+  });
+
+  add("Images et design", "favicon", "Générateur de favicon", "Créer une petite icône de site à partir de votre logo.", () => {
+    const f = fileRow("Choisissez votre logo (carré si possible)"), o = out();
+    f.input.onchange = e => { const file = e.target.files[0]; if (!file) return; loadImg(file, im => { o.replaceChildren(); [32, 180].forEach(sz => { const c = mk("canvas"); c.width = sz; c.height = sz; c.getContext("2d").drawImage(im, 0, 0, sz, sz); c.style.width = "64px"; c.style.display = "inline-block"; c.style.marginRight = "10px"; o.append(c, btn(sz + " px", () => download(c, "favicon-" + sz + ".png"))); }); }); };
+    return [f.wrap, o];
+  });
+
+  add("Images et design", "signature", "Signature", "Signer un document avec la souris ou le doigt, puis télécharger la signature.", () => {
+    const c = mk("canvas", {class: "tsig"}); c.width = 800; c.height = 260; c.style.width = "100%"; c.style.height = "200px";
+    const x = c.getContext("2d"); x.lineWidth = 3; x.lineCap = "round"; x.strokeStyle = "#1A1F4A"; let on = false;
+    const pos = e => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height]; };
+    c.onpointerdown = e => { on = true; const [px, py] = pos(e); x.beginPath(); x.moveTo(px, py); };
+    c.onpointermove = e => { if (!on) return; const [px, py] = pos(e); x.lineTo(px, py); x.stroke(); };
+    c.onpointerup = c.onpointerleave = () => on = false;
+    return [mk("p", {text: "Signez dans le cadre :", style: "font-size:13px;color:#5C6080"}), c, btn("Télécharger la signature", () => download(c, "signature.png")), btn("Effacer", () => x.clearRect(0, 0, c.width, c.height))];
+  });
+
+  add("Images et design", "card", "Carte de visite en ligne", "Remplir vos coordonnées et télécharger une carte au format 90 × 50 mm.", () => {
+    const n = input("text", "Prénom Nom"), r = input("text", "Fonction"), t = input("text", "+243 000 000 000"), m = input("text", "adresse@exemple.com"), c = mk("canvas");
+    const draw = () => { c.width = 1051; c.height = 591; const x = c.getContext("2d"); x.fillStyle = "#FFFFFF"; x.fillRect(0, 0, c.width, c.height); x.fillStyle = "#6A2CFF"; x.fillRect(0, 0, 18, c.height); x.fillStyle = "#1A1F4A"; x.font = "bold 64px Poppins, Arial"; x.fillText(n.value, 80, 180); x.font = "36px Poppins, Arial"; x.fillStyle = "#5C6080"; x.fillText(r.value, 80, 250); x.fillStyle = "#1A1F4A"; x.fillText(t.value, 80, 470); x.fillText(m.value, 80, 530); };
+    [n, r, t, m].forEach(x => x.oninput = draw); draw();
+    return [field("Nom", n), field("Fonction", r), field("Téléphone", t), field("E-mail", m), c, btn("Télécharger", () => download(c, "carte-de-visite.png"))];
+  });
+
+  add("Marketing et contenu", "qr", "Générateur de QR code", "Créer un QR code vers un lien, à mettre sur une affiche ou une carte.", () => {
+    const t = input("text", "https://ebhistoire.github.io/Beyondevent/"), box = mk("div", {style: "margin-top:10px"}), o = out();
+    const dl = btn("Télécharger le QR code", () => { const cv = box.querySelector("canvas"); if (!cv) { o.textContent = "Écrivez un lien."; return; } download(cv, "qr-code.png"); });
+    const make = () => { box.replaceChildren(); if (!t.value.trim() || typeof QRCode === "undefined") { o.textContent = typeof QRCode === "undefined" ? "Bibliothèque QR non chargée : vérifiez votre connexion." : ""; return; } new QRCode(box, {text: t.value.trim(), width: 220, height: 220}); o.textContent = ""; };
+    t.oninput = make; make();
+    return [field("Lien à encoder", t), box, o, dl];
+  });
+
+  add("Images et design", "img2pdf", "Images vers PDF", "Réunir plusieurs photos dans un seul fichier PDF (reçus, certificats, portfolio).", () => {
+    const i = mk("input", {type: "file", accept: "image/png,image/jpeg", multiple: true}), o = out();
+    const b = btn("Créer le PDF", async () => {
+      if (!i.files.length) { o.textContent = "Choisissez au moins une image."; return; }
+      if (typeof PDFLib === "undefined") { o.textContent = "Bibliothèque PDF non chargée : vérifiez votre connexion."; return; }
+      const doc = await PDFLib.PDFDocument.create();
+      for (const f of i.files) {
+        const bytes = new Uint8Array(await f.arrayBuffer());
+        const img = f.type === "image/png" ? await doc.embedPng(bytes) : await doc.embedJpg(bytes);
+        const page = doc.addPage([img.width, img.height]);
+        page.drawImage(img, {x: 0, y: 0, width: img.width, height: img.height});
+      }
+      const pdf = await doc.save();
+      const a = mk("a", {href: URL.createObjectURL(new Blob([pdf], {type: "application/pdf"})), download: "images.pdf"});
+      document.body.append(a); a.click(); a.remove(); o.textContent = "PDF créé (" + i.files.length + " page(s)).";
+    });
+    return [field("Choisissez vos images", i), b, o];
+  });
+
+  // --- Vidéo et audio ---
+  add("Vidéo et tournage", "bitrate", "Calculateur de bitrate", "Estimer la taille d’une vidéo exportée selon sa durée et sa qualité.", () => {
+    const d = input("number", 1), q = sel([["8", "1080p (8 Mb/s)"], ["5", "720p (5 Mb/s)"], ["35", "4K (35 Mb/s)"]]), o = out();
+    const calc = () => { const mb = (+q.value) * (+d.value || 0) * 60 / 8; o.textContent = "Environ " + (mb >= 1024 ? (mb / 1024).toFixed(2) + " Go" : Math.round(mb) + " Mo") + " pour " + d.value + " min."; };
+    [d, q].forEach(x => x.oninput = calc); q.onchange = calc; calc();
+    return [field("Durée (minutes)", d), field("Qualité", q), o];
+  });
+
+
+
+  // --- Marketing et contenu ---
+
+  add("Marketing et contenu", "contrast", "Vérificateur de contraste", "Vérifier qu’un texte est lisible sur une couleur de fond.", () => {
+    const a = input("color", "#1A1F4A"), b = input("color", "#FFFFFF"), o = out();
+    const L = h => { const v = [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16) / 255).map(c => c <= .03928 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4)); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
+    const calc = () => { const l1 = L(a.value), l2 = L(b.value), r = (Math.max(l1, l2) + .05) / (Math.min(l1, l2) + .05); o.textContent = "Ratio : " + r.toFixed(2) + " : 1. " + (r >= 4.5 ? "Lisible pour un texte normal." : r >= 3 ? "Lisible seulement pour un grand texte." : "Trop faible : choisissez un autre contraste."); };
+    [a, b].forEach(x => x.oninput = calc); calc();
+    return [field("Couleur du texte", a), field("Couleur du fond", b), o];
+  });
+
+  add("Marketing et contenu", "count", "Compteur de caractères", "Savoir combien de caractères reste-t-il pour une légende.", () => {
+    const t = mk("textarea", {rows: 5}), o = out();
+    t.oninput = () => { const n = [...t.value].length; o.textContent = n + " caractères. Instagram et TikTok acceptent 2 200 caractères au maximum : il reste " + Math.max(0, 2200 - n) + "."; };
+    return [field("Votre légende", t), o];
+  });
+
+  add("Marketing et contenu", "engage", "Calculateur du taux d’engagement", "Mesurer si une publication marche par rapport à votre audience.", () => {
+    const a = input("number", 1000), l = input("number", 50), c = input("number", 5), o = out();
+    const calc = () => { const r = ((+l.value + +c.value) / (+a.value || 1) * 100).toFixed(2); o.textContent = "Taux d’engagement : " + r + " %. Au-delà de 3 %, la publication est bien suivie."; };
+    [a, l, c].forEach(x => x.oninput = calc); calc();
+    return [field("Abonnés", a), field("J’aime", l), field("Commentaires", c), o];
+  });
+
+  // --- Affichage ---
+  const clear = () => {};
+  const SEL = new Set();
+  const pick = $t("#toolPick"), stage = $t("#toolStage"), count = $t("#toolCount");
+  const isSmall = () => window.innerWidth < 900;
+  const LIMIT = () => isSmall() ? 2 : Infinity;
+
+  function closeTool(node) { const id = node.dataset.id; SEL.delete(id); const b = pick.querySelector('[data-id="' + id + '"]'); if (b) b.setAttribute("aria-pressed", "false"); node.remove(); refresh(); }
+  function openTool(id) {
+    const t = TOOLS.find(x => x.id === id); if (!t) return;
+    if (SEL.has(id)) { const n = stage.querySelector('[data-id="' + id + '"]'); if (n) closeTool(n); return; }
+    while (SEL.size >= LIMIT()) { const first = [...SEL][0]; const n = stage.querySelector('[data-id="' + first + '"]'); if (n) closeTool(n); else SEL.delete(first); }
+    const body = t.build(); const node = card(t.name, t.usage, Array.isArray(body) ? body : [body]); node.dataset.id = id;
+    SEL.add(id); stage.append(node); pick.querySelector('[data-id="' + id + '"]').setAttribute("aria-pressed", "true"); refresh();
+  }
+  function refresh() { count.textContent = SEL.size ? SEL.size + " outil(s) ouvert(s)" + (isSmall() ? " (2 maximum sur téléphone)" : "") : "Aucun outil ouvert."; }
+
+  const cats = [...new Set(TOOLS.map(t => t.cat))];
+  cats.forEach(cat => {
+    pick.append(mk("span", {class: "toolcat", text: cat}));
+    TOOLS.filter(t => t.cat === cat).forEach(t => {
+      const b = mk("button", {class: "tbtn" + (t.ready ? "" : " soon"), type: "button", "data-id": t.id, "aria-pressed": "false"}, [mk("span", {text: t.name}), mk("small", {text: t.ready ? t.usage : "Bientôt disponible"})]);
+      b.onclick = () => t.ready ? openTool(t.id) : openTool(t.id);
+      pick.append(b);
+    });
+  });
+  $t("#toolClear").onclick = () => [...stage.children].forEach(n => closeTool(n));
+  window.addEventListener("resize", () => { while (SEL.size > LIMIT()) { const first = [...SEL][0]; const n = stage.querySelector('[data-id="' + first + '"]'); if (n) closeTool(n); else SEL.delete(first); } refresh(); });
+  refresh();
+
+  function effectTool(fx, name) {
+    const f = fileRow("Choisissez une photo"), c = mk("canvas"); c.style.display = "none"; const o = out();
+    f.input.onchange = e => { const file = e.target.files[0]; if (!file) return; loadImg(file, im => { const k = Math.min(1, 1200 / Math.max(im.naturalWidth, im.naturalHeight)); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k); const x = c.getContext("2d"); x.drawImage(im, 0, 0, c.width, c.height); fx(x, c.width, c.height); c.style.display = "block"; o.textContent = "Aperçu prêt."; }); };
+    return [f.wrap, c, o, btn("Télécharger", () => { if (c.style.display === "none") { o.textContent = "Choisissez une photo d’abord."; return; } download(c, name); })];
+  }
+})();
+
+
+// notification : apparaît après 15 secondes de navigation, reste 4 secondes
+(function () {
+  const n = document.getElementById("notif");
+  setTimeout(() => {
+    n.classList.add("show");
+    setTimeout(() => n.classList.remove("show"), 4000);
+  }, 15000);
 })();
 
 // logo (texte de secours si le fichier est absent)
